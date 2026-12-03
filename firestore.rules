@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['admin', 'super_admin'];
+    }
+
+    // Administrator accounts: strictly restricted to authenticated admins
+    match /admins/{adminId} {
+      allow read: if isAdmin() && request.auth.uid == adminId;
+      allow write: if false; // Managed exclusively via Firebase Admin SDK / CLI script
+    }
+
+    // Products: public can read Active products; admins have full access
+    match /products/{productId} {
+      allow read: if resource.data.status == 'Active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Services: public can read Active services; admins have full access
+    match /services/{serviceId} {
+      allow read: if resource.data.status == 'Active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Gallery: public can read Active gallery items; admins have full access
+    match /gallery/{itemId} {
+      allow read: if resource.data.status == 'Active' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Website CMS Settings: public read; admin write
+    match /websiteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer Inquiries: submitted via validated, rate-limited Next.js server API routes
+    match /inquiries/{inquiryId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
+    // Quotation Requests: submitted via validated, rate-limited Next.js server API routes
+    match /quotations/{quotationId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
+    // Deny all other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

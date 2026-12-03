@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none">
+  <rect width="1000" height="700" fill="#F0FDF4"/>
+  <rect x="40" y="40" width="920" height="620" rx="20" fill="#FFFFFF" stroke="#DCFCE7" stroke-width="3"/>
+  <!-- Vertical 5kg Bale Press Frame -->
+  <rect x="220" y="540" width="560" height="40" rx="6" fill="#14532D"/>
+  <rect x="270" y="150" width="56" height="390" rx="4" fill="#166534"/>
+  <rect x="674" y="150" width="56" height="390" rx="4" fill="#166534"/>
+  <rect x="245" y="110" width="510" height="58" rx="8" fill="#14532D"/>
+  <!-- Top Hydraulic Cylinder -->
+  <rect x="445" y="65" width="110" height="150" rx="6" fill="#1E293B"/>
+  <rect x="476" y="215" width="48" height="90" fill="#CBD5E1"/>
+  <!-- Platen -->
+  <rect x="336" y="305" width="328" height="36" rx="4" fill="#334155"/>
+  <!-- Baling Chamber -->
+  <rect x="336" y="341" width="328" height="199" rx="4" fill="#0F172A" stroke="#16A34A" stroke-width="3"/>
+  <!-- 5kg Coir Bale -->
+  <rect x="366" y="410" width="268" height="105" rx="8" fill="#78350F" stroke="#D97706" stroke-width="2"/>
+  <line x1="366" y1="445" x2="634" y2="445" stroke="#451A03" stroke-width="4" stroke-dasharray="12 8"/>
+  <line x1="366" y1="480" x2="634" y2="480" stroke="#451A03" stroke-width="4" stroke-dasharray="12 8"/>
+  <!-- Side Power Pack -->
+  <rect x="115" y="340" width="120" height="200" rx="8" fill="#15803D"/>
+  <circle cx="175" cy="395" r="24" fill="#FFFFFF" stroke="#14532D" stroke-width="4"/>
+  <line x1="175" y1="395" x2="190" y2="380" stroke="#16A34A" stroke-width="4"/>
+  <path d="M 175 340 L 175 95 L 445 95" stroke="#64748B" stroke-width="8" fill="none" stroke-linejoin="round"/>
+</svg>

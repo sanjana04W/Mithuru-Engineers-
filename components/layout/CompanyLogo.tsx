@@ -1,0 +1,72 @@
+import Link from "next/link";
+import { Cog } from "lucide-react";
+
+interface CompanyLogoProps {
+  logoUrl: string | null;
+  companyName: string;
+  tagline?: string;
+  href?: string;
+  variant?: "light" | "dark";
+}
+
+export function CompanyLogo({
+  logoUrl,
+  companyName,
+  tagline,
+  href = "/",
+  variant = "light",
+}: CompanyLogoProps) {
+  const isDark = variant === "dark";
+
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-3 focus:outline-none group"
+    >
+      {logoUrl ? (
+        <div
+          className={`flex items-center justify-center rounded-lg ${
+            isDark ? "bg-white px-2.5 py-1.5 shadow-sm" : ""
+          }`}
+        >
+          {/* Preserves official logo artwork at original colors & proportions */}
+          <img
+            src={logoUrl}
+            alt={`${companyName} official logo`}
+            className="h-10 sm:h-11 w-auto max-w-[180px] object-contain"
+          />
+        </div>
+      ) : (
+        <div
+          className={`flex h-10 w-10 items-center justify-center rounded-lg border ${
+            isDark
+              ? "border-white/20 bg-white text-brand-dark"
+              : "border-brand-light bg-brand-tint text-brand-dark"
+          }`}
+          aria-hidden="true"
+        >
+          <Cog className="h-6 w-6 text-brand-primary" />
+        </div>
+      )}
+
+      <div className="flex flex-col">
+        <span
+          className={`font-heading text-lg font-bold leading-tight tracking-tight ${
+            isDark ? "text-white" : "text-brand-dark"
+          }`}
+        >
+          {companyName}
+        </span>
+        {tagline ? (
+          <span
+            className={`text-[11px] font-medium leading-tight ${
+              isDark ? "text-brand-light/90" : "text-ink-secondary"
+            }`}
+          >
+            {tagline}
+          </span>
+        ) : null}
+      </div>
+    </Link>
+  );
+}

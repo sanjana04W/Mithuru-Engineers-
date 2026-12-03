@@ -1,0 +1,188 @@
+import { z } from "zod";
+import {
+  GALLERY_CATEGORIES,
+  INQUIRY_STATUSES,
+  PRODUCT_CATEGORIES,
+  QUOTATION_STATUSES,
+} from "@/lib/constants/defaults";
+
+export const productSchema = z.object({
+  name: z.string().trim().min(2, "Product name must be at least 2 characters").max(120),
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Slug must be at least 2 characters")
+    .max(140)
+    .regex(/^[a-z0-9-]+$/, "Slug must contain lowercase letters, numbers, and hyphens only"),
+  category: z.enum(PRODUCT_CATEGORIES as [string, ...string[]]),
+  shortDescription: z
+    .string()
+    .trim()
+    .min(10, "Short description must be at least 10 characters")
+    .max(320),
+  description: z.string().trim().min(20, "Full description must be at least 20 characters").max(5000),
+  mainImage: z.string().trim().min(1, "Main product image is required"),
+  mainImagePath: z.string().trim().optional(),
+  images: z.array(z.string().trim().min(1)).default([]),
+  imagePaths: z.array(z.string().trim()).optional(),
+  specifications: z
+    .array(
+      z.object({
+        label: z.string().trim().min(1, "Label required").max(80),
+        value: z.string().trim().min(1, "Value required").max(160),
+      })
+    )
+    .default([]),
+  features: z.array(z.string().trim().min(1).max(200)).default([]),
+  status: z.enum(["Active", "Inactive"]).default("Active"),
+  featured: z.boolean().default(false),
+});
+
+export const serviceSchema = z.object({
+  title: z.string().trim().min(2, "Title is required").max(120),
+  slug: z
+    .string()
+    .trim()
+    .min(2)
+    .max(140)
+    .regex(/^[a-z0-9-]+$/, "Slug must contain lowercase letters, numbers, and hyphens only"),
+  category: z.string().trim().min(2, "Category is required").max(80),
+  shortDescription: z.string().trim().min(10).max(320),
+  description: z.string().trim().min(20).max(4000),
+  image: z.string().trim().min(1, "Service image is required"),
+  imagePath: z.string().trim().optional(),
+  highlights: z.array(z.string().trim().min(1).max(200)).default([]),
+  status: z.enum(["Active", "Inactive"]).default("Active"),
+  displayOrder: z.coerce.number().int().min(0).max(999).default(0),
+});
+
+export const gallerySchema = z.object({
+  title: z.string().trim().min(2, "Title is required").max(120),
+  description: z.string().trim().max(500).default(""),
+  imageUrl: z.string().trim().min(1, "Image URL is required"),
+  storagePath: z.string().trim().default(""),
+  category: z.enum(GALLERY_CATEGORIES as [string, ...string[]]),
+  status: z.enum(["Active", "Inactive"]).default("Active"),
+  displayOrder: z.coerce.number().int().min(0).max(999).default(0),
+});
+
+export const publicInquirySchema = z.object({
+  customerName: z.string().trim().min(2, "Full name is required").max(100),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Valid phone number is required")
+    .max(25)
+    .regex(/^[+\d\s()-]+$/, "Invalid phone number format"),
+  email: z.string().trim().email("Valid email address is required").max(150),
+  subject: z.string().trim().min(3, "Subject is required").max(160),
+  message: z.string().trim().min(10, "Message must be at least 10 characters").max(3000),
+});
+
+export const adminInquiryUpdateSchema = z.object({
+  status: z.enum(INQUIRY_STATUSES as [string, ...string[]]).optional(),
+  adminNotes: z.string().trim().max(3000).optional(),
+});
+
+export const publicQuotationSchema = z.object({
+  customerName: z.string().trim().min(2, "Customer name is required").max(100),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Valid phone number is required")
+    .max(25)
+    .regex(/^[+\d\s()-]+$/, "Invalid phone number format"),
+  email: z.string().trim().email("Valid email address is required").max(150),
+  productId: z.string().trim().min(1, "Please select a product / machine"),
+  productName: z.string().trim().min(1, "Product name is required").max(160),
+  quantity: z.coerce
+    .number()
+    .int("Quantity must be a whole number")
+    .min(1, "Minimum quantity is 1")
+    .max(1000, "Maximum quantity is 1000"),
+  message: z.string().trim().max(3000),
+});
+
+export const adminQuotationUpdateSchema = z.object({
+  status: z.enum(QUOTATION_STATUSES as [string, ...string[]]).optional(),
+  adminNotes: z.string().trim().max(3000).optional(),
+});
+
+export const websiteSettingsSchema = z.object({
+  company: z.object({
+    name: z.string().trim().min(2).max(120),
+    tagline: z.string().trim().min(2).max(200),
+    logoUrl: z.string().trim().default(""),
+    logoStoragePath: z.string().trim().optional(),
+    primaryAddress: z.string().trim().min(5).max(300),
+    secondaryAddress: z.string().trim().max(300).default(""),
+    email: z.string().trim().email().max(150),
+    facebookUrl: z.string().trim().url().max(300),
+    whatsappNumber: z.string().trim().min(7).max(30),
+    whatsappInternational: z.string().trim().min(8).max(30),
+    phones: z
+      .array(
+        z.object({
+          name: z.string().trim().min(1).max(60),
+          number: z.string().trim().min(7).max(30),
+        })
+      )
+      .min(1),
+  }),
+  homepage: z.object({
+    heroHeading: z.string().trim().min(4).max(180),
+    heroSubtitle: z.string().trim().min(4).max(240),
+    heroDescription: z.string().trim().min(10).max(600),
+    heroImage: z.string().trim().min(1),
+    heroPrimaryCtaText: z.string().trim().min(2).max(60),
+    heroSecondaryCtaText: z.string().trim().min(2).max(60),
+    aboutHeading: z.string().trim().min(4).max(160),
+    aboutDescription: z.string().trim().min(10).max(1000),
+    aboutImage: z.string().trim().min(1),
+    aboutHighlights: z.array(z.string().trim().min(2).max(240)),
+    productsHeading: z.string().trim().min(2).max(120),
+    productsSubheading: z.string().trim().min(4).max(300),
+    servicesHeading: z.string().trim().min(2).max(120),
+    servicesSubheading: z.string().trim().min(4).max(300),
+    whyChooseHeading: z.string().trim().min(2).max(120),
+    whyChoosePoints: z.array(
+      z.object({
+        title: z.string().trim().min(2).max(120),
+        description: z.string().trim().min(5).max(400),
+      })
+    ),
+    galleryHeading: z.string().trim().min(2).max(120),
+    ctaHeading: z.string().trim().min(2).max(160),
+    ctaDescription: z.string().trim().min(5).max(500),
+    showProductsSection: z.boolean(),
+    showServicesSection: z.boolean(),
+    showWhyChooseSection: z.boolean(),
+    showGallerySection: z.boolean(),
+  }),
+  aboutPage: z.object({
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(300),
+    introduction: z.string().trim().min(10).max(2000),
+    description: z.string().trim().min(10).max(2000),
+    manufacturingCapabilities: z.array(z.string().trim().min(2).max(200)),
+    coirIndustrySolutions: z.string().trim().min(10).max(2000),
+    engineeringServicesOverview: z.string().trim().min(10).max(2000),
+    mission: z.string().trim().min(10).max(600),
+    vision: z.string().trim().min(10).max(600),
+    workshopImage: z.string().trim().min(1),
+  }),
+  footer: z.object({
+    description: z.string().trim().min(10).max(500),
+    copyrightText: z.string().trim().min(4).max(200),
+  }),
+  seo: z.object({
+    siteTitle: z.string().trim().min(4).max(160),
+    metaDescription: z.string().trim().min(10).max(320),
+    keywords: z.array(z.string().trim().min(2).max(80)),
+    ogImage: z.string().trim().min(1),
+  }),
+});
+
+export const adminProfileUpdateSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(100),
+});
