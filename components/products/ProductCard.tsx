@@ -23,7 +23,7 @@ export function ProductCard({
         className="relative block aspect-[4/3] w-full overflow-hidden bg-brand-tint"
       >
         <img
-          src={product.mainImage || "/images/machinery/machine-hydraulic.svg"}
+          src={product.mainImage || "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp"}
           alt={product.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

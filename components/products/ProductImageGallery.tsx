@@ -17,7 +17,7 @@ export function ProductImageGallery({
     new Set([mainImage, ...additionalImages].filter(Boolean))
   );
   const [activeImage, setActiveImage] = useState(
-    allImages[0] || "/images/machinery/machine-hydraulic.svg"
+    allImages[0] || "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp"
   );
 
   return (

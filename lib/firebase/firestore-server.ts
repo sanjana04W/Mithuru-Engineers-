@@ -1,5 +1,7 @@
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 import { DEFAULT_WEBSITE_SETTINGS } from "@/lib/constants/defaults";
+import { DEFAULT_SERVICES } from "@/lib/constants/default-services";
+import { LOCAL_GALLERY_ITEMS } from "@/lib/constants/local-gallery";
 import type {
   GalleryItem,
   Inquiry,
@@ -153,11 +155,16 @@ export async function getRelatedProducts(
 }
 
 export async function getPublishedServices(): Promise<ServiceItem[]> {
-  if (!isFirebaseAdminConfigured()) return [];
+  if (!isFirebaseAdminConfigured()) return DEFAULT_SERVICES;
 
   try {
     const db = getAdminDb();
-    if (!db) return [];
+    if (!db) return DEFAULT_SERVICES;
+
+    const anyDoc = await db.collection("services").limit(1).get();
+    if (anyDoc.empty) {
+      return DEFAULT_SERVICES;
+    }
 
     const snapshot = await db
       .collection("services")
@@ -170,16 +177,26 @@ export async function getPublishedServices(): Promise<ServiceItem[]> {
     items.sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
     return items;
   } catch {
-    return [];
+    return DEFAULT_SERVICES;
   }
 }
 
 export async function getPublishedGallery(limit?: number): Promise<GalleryItem[]> {
-  if (!isFirebaseAdminConfigured()) return [];
+  const fallback =
+    limit && limit > 0
+      ? LOCAL_GALLERY_ITEMS.slice(0, limit)
+      : LOCAL_GALLERY_ITEMS;
+
+  if (!isFirebaseAdminConfigured()) return fallback;
 
   try {
     const db = getAdminDb();
-    if (!db) return [];
+    if (!db) return fallback;
+
+    const anyDoc = await db.collection("gallery").limit(1).get();
+    if (anyDoc.empty) {
+      return fallback;
+    }
 
     const snapshot = await db
       .collection("gallery")
@@ -196,7 +213,7 @@ export async function getPublishedGallery(limit?: number): Promise<GalleryItem[]
     }
     return items;
   } catch {
-    return [];
+    return fallback;
   }
 }
 

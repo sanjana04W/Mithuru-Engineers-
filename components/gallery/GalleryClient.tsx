@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageIcon, X, ZoomIn } from "lucide-react";
 import { GALLERY_CATEGORIES } from "@/lib/constants/defaults";
 import type { GalleryItem } from "@/types";
@@ -15,6 +15,14 @@ export function GalleryClient({ items }: GalleryClientProps) {
 
   const categories = ["All", ...GALLERY_CATEGORIES];
 
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = { All: items.length };
+    for (const item of items) {
+      map[item.category] = (map[item.category] || 0) + 1;
+    }
+    return map;
+  }, [items]);
+
   const filtered = useMemo(() => {
     if (selectedCategory === "All") return items;
     return items.filter((item) => item.category === selectedCategory);
@@ -25,15 +33,26 @@ export function GalleryClient({ items }: GalleryClientProps) {
       ? filtered[lightboxIndex]
       : null;
 
-  const showPrev = () => {
+  const showPrev = useCallback(() => {
     if (lightboxIndex === null || filtered.length === 0) return;
     setLightboxIndex((lightboxIndex - 1 + filtered.length) % filtered.length);
-  };
+  }, [lightboxIndex, filtered.length]);
 
-  const showNext = () => {
+  const showNext = useCallback(() => {
     if (lightboxIndex === null || filtered.length === 0) return;
     setLightboxIndex((lightboxIndex + 1) % filtered.length);
-  };
+  }, [lightboxIndex, filtered.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, showPrev, showNext]);
 
   return (
     <div className="space-y-8">
@@ -41,6 +60,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
       <div className="flex flex-wrap gap-2 rounded-2xl border border-surface-border bg-white p-4 shadow-card">
         {categories.map((category) => {
           const active = selectedCategory === category;
+          const count = categoryCounts[category] ?? 0;
           return (
             <button
               key={category}
@@ -55,7 +75,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
                   : "border border-surface-border bg-brand-tint/60 text-brand-dark hover:bg-brand-light"
               }`}
             >
-              {category}
+              {category} ({count})
             </button>
           );
         })}

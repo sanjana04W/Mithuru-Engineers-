@@ -46,7 +46,7 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
   company: {
     name: "Mithuru Engineers",
     tagline: "Industrial Machinery Manufacturing & Hydraulic Engineering",
-    logoUrl: "",
+    logoUrl: "/images/logo/mithuru-logo.jpg",
     primaryAddress: "Katupotha Road, Kadahapola, Narammala, Sri Lanka.",
     secondaryAddress: "Getakahata, Pahamune, Sri Lanka, 60112.",
     email: "isandaruwan1983@gmail.com",
@@ -66,13 +66,13 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
       "Your Trusted Partner in Coir Dust & Fibre Industry Machinery Manufacturing.",
     heroDescription:
       "Mithuru Engineers delivers reliable machinery manufacturing, hydraulic solutions, and industrial engineering services to support your business operations.",
-    heroImage: "/images/machinery/hero-machinery.svg",
+    heroImage: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
     heroPrimaryCtaText: "Explore Our Machinery",
     heroSecondaryCtaText: "Contact Us",
     aboutHeading: "Engineering Excellence. Reliable Solutions.",
     aboutDescription:
       "At Mithuru Engineers, we manufacture machinery designed for the coir dust and fibre industry. We also provide machinery repair and hydraulic engineering solutions to support industrial operations.",
-    aboutImage: "/images/machinery/about-workshop.svg",
+    aboutImage: "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
     aboutHighlights: [
       "Custom-built machinery for coir dust and fibre processing",
       "Heavy-duty hydraulic pressing systems engineered for industrial workloads",
@@ -151,7 +151,7 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
       "To provide reliable machinery and engineering solutions that support the coir dust and fibre industry.",
     vision:
       "To be a trusted engineering and machinery manufacturing partner for businesses in the coir dust and fibre industry.",
-    workshopImage: "/images/machinery/about-workshop.svg",
+    workshopImage: "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
   },
   footer: {
     description:
@@ -176,7 +176,7 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
       "Industrial Machinery Manufacturers Sri Lanka",
       "Coir Industry Machinery",
     ],
-    ogImage: "/images/machinery/hero-machinery.svg",
+    ogImage: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
   },
   updatedAt: new Date(0).toISOString(),
 };

@@ -260,7 +260,7 @@ export default async function HomePage() {
                     >
                       <div className="relative h-44 w-full overflow-hidden bg-brand-tint">
                         <img
-                          src={service.image || "/images/machinery/about-workshop.svg"}
+                          src={service.image || "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp"}
                           alt={service.title}
                           loading="lazy"
                           className="h-full w-full object-cover"

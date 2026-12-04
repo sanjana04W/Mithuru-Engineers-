@@ -27,7 +27,7 @@ const EMPTY_SERVICE: ServiceFormState = {
   category: "Engineering Services",
   shortDescription: "",
   description: "",
-  image: "/images/machinery/about-workshop.svg",
+  image: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
   imagePath: "",
   highlights: [],
   status: "Active",

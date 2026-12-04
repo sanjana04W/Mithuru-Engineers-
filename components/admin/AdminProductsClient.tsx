@@ -40,7 +40,7 @@ const EMPTY_FORM: ProductFormState = {
   category: "Grow Bag Machines",
   shortDescription: "",
   description: "",
-  mainImage: "/images/machinery/machine-growbag.svg",
+  mainImage: "/images/machinery/1.%20Grow%20Bag%20Manufacturing%20Machine.webp",
   mainImagePath: "",
   images: [],
   imagePaths: [],

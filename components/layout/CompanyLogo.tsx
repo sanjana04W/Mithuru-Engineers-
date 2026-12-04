@@ -26,14 +26,14 @@ export function CompanyLogo({
       {logoUrl ? (
         <div
           className={`flex items-center justify-center rounded-lg ${
-            isDark ? "bg-white px-2.5 py-1.5 shadow-sm" : ""
+            isDark ? "bg-white px-2.5 py-1.5 shadow-sm" : "bg-white"
           }`}
         >
           {/* Preserves official logo artwork at original colors & proportions */}
           <img
             src={logoUrl}
             alt={`${companyName} official logo`}
-            className="h-10 sm:h-11 w-auto max-w-[180px] object-contain"
+            className="h-11 sm:h-12 w-auto max-w-[180px] object-contain"
           />
         </div>
       ) : (

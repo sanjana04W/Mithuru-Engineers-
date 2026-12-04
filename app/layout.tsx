@@ -13,9 +13,14 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getWebsiteSettings();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const logoIcon = settings.company.logoUrl || "/images/logo/mithuru-logo.jpg";
 
   return {
     metadataBase: new URL(siteUrl),
+    icons: {
+      icon: logoIcon,
+      apple: logoIcon,
+    },
     title: {
       default: settings.seo.siteTitle,
       template: `%s | ${settings.company.name}`,
