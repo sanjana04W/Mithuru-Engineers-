@@ -7,11 +7,13 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Machinery Products",
-  description:
-    "Explore coir dust and fibre industrial machinery manufactured by Mithuru Engineers: grow bag machines, 5kg bale machines, brick & cube presses, cube drilling machines, and hydraulic presses.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getWebsiteSettings();
+  return {
+    title: settings.productsPage.heroTitle,
+    description: settings.productsPage.heroSubtitle,
+  };
+}
 
 export default async function ProductsPage({
   searchParams,
@@ -29,13 +31,13 @@ export default async function ProductsPage({
       <section className="bg-brand-dark py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-brand-forest px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-light">
-            Machinery Catalog
+            {settings.productsPage.heroBadge}
           </span>
           <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Our Machinery Solutions
+            {settings.productsPage.heroTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-brand-light/90 sm:text-lg">
-            Browse industrial machinery designed and manufactured for Sri Lanka&apos;s coir dust and fibre processing operations.
+            {settings.productsPage.heroSubtitle}
           </p>
         </div>
       </section>

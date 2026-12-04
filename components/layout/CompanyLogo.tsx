@@ -49,9 +49,9 @@ export function CompanyLogo({
         </div>
       )}
 
-      <div className="flex flex-col">
+      <div className="flex min-w-0 flex-col">
         <span
-          className={`font-heading text-lg font-bold leading-tight tracking-tight ${
+          className={`whitespace-nowrap font-heading text-base font-bold leading-tight tracking-tight sm:text-lg ${
             isDark ? "text-white" : "text-brand-dark"
           }`}
         >
@@ -59,7 +59,7 @@ export function CompanyLogo({
         </span>
         {tagline ? (
           <span
-            className={`text-[11px] font-medium leading-tight ${
+            className={`truncate text-[11px] font-medium leading-tight ${
               isDark ? "text-brand-light/90" : "text-ink-secondary"
             }`}
           >

@@ -9,11 +9,13 @@ import { buildTelHref } from "@/lib/utils/whatsapp";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Request a Quotation",
-  description:
-    "Request an official machinery quotation from Mithuru Engineers for grow bag machines, 5kg bale presses, coir dust brick & cube machines, cube drills, or hydraulic presses.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getWebsiteSettings();
+  return {
+    title: settings.quotePage.heroTitle,
+    description: settings.quotePage.heroSubtitle,
+  };
+}
 
 export default async function QuotePage({
   searchParams,
@@ -33,13 +35,13 @@ export default async function QuotePage({
       <section className="bg-brand-dark py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-brand-forest px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-light">
-            Quotation System
+            {settings.quotePage.heroBadge}
           </span>
           <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Request a Machinery Quotation
+            {settings.quotePage.heroTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-brand-light/90 sm:text-lg">
-            Receive a personalized machinery quotation directly from our manufacturing team in Narammala, Sri Lanka.
+            {settings.quotePage.heroSubtitle}
           </p>
         </div>
       </section>
@@ -62,10 +64,10 @@ export default async function QuotePage({
                   <ShieldCheck className="h-6 w-6 text-brand-primary" />
                 </div>
                 <h2 className="mt-4 font-heading text-lg font-bold text-brand-dark">
-                  Direct Factory Quotations
+                  {settings.quotePage.asideHeading}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                  All quotation requests go directly to Indika and Chinthana at Mithuru Engineers. Every request receives a unique reference number for easy follow-up.
+                  {settings.quotePage.asideDescription}
                 </p>
 
                 <div className="mt-5 border-t border-surface-border pt-4">

@@ -166,24 +166,24 @@ export function AdminDashboardClient() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-primary px-4 py-2 text-xs font-semibold text-white hover:bg-brand-secondary"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-brand-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-secondary sm:px-4"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 shrink-0" />
             Add Product
           </Link>
           <Link
             href="/admin/gallery"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-primary/30 bg-brand-tint px-4 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-light"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-brand-primary/30 bg-brand-tint px-3.5 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-light sm:px-4"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 shrink-0" />
             Upload Gallery
           </Link>
           <Link
             href="/admin/content"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-surface-border bg-white px-4 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-tint"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-surface-border bg-white px-3.5 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-tint sm:px-4"
           >
             Edit Website Content
           </Link>
@@ -191,24 +191,24 @@ export function AdminDashboardClient() {
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
             <Link
               key={card.label}
               href={card.href}
-              className="group rounded-2xl border border-brand-light bg-brand-tint/60 p-5 shadow-card transition-all hover:border-brand-primary/40 hover:bg-white hover:shadow-soft"
+              className="group rounded-2xl border border-brand-light bg-brand-tint/60 p-4 shadow-card transition-all hover:border-brand-primary/40 hover:bg-white hover:shadow-soft sm:p-5"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-ink-secondary">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary sm:text-xs">
                   {card.label}
                 </span>
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-light text-brand-dark group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand-dark transition-colors group-hover:bg-brand-primary group-hover:text-white sm:h-9 sm:w-9">
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 font-heading text-3xl font-extrabold text-brand-dark">
+              <p className="mt-2.5 font-heading text-2xl font-extrabold text-brand-dark sm:mt-3 sm:text-3xl">
                 {card.value}
               </p>
             </Link>

@@ -5,9 +5,13 @@ import {
   verifyAdminRequest,
 } from "@/lib/auth/verify-admin";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { getWebsiteSettings } from "@/lib/firebase/firestore-server";
+import {
+  getWebsiteSettings,
+  mergeWebsiteSettings,
+} from "@/lib/firebase/firestore-server";
 import { websiteSettingsSchema } from "@/lib/validations/schemas";
 import { revalidatePublicPages } from "@/lib/utils/revalidate";
+import type { WebsiteSettings } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +23,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ settings });
 }
 
-export async function PUT(request: Request) {
+async function handleSaveSettings(request: Request) {
   const ctx = await verifyAdminRequest(request);
   if (!ctx) return unauthorizedResponse();
 
@@ -27,25 +31,37 @@ export async function PUT(request: Request) {
   if (!db) return serverUnavailableResponse();
 
   try {
-    const raw = await request.json();
-    const parsed = websiteSettingsSchema.safeParse(raw);
+    const raw = (await request.json()) as Partial<WebsiteSettings>;
+    const current = await getWebsiteSettings();
+    const merged = mergeWebsiteSettings(current, raw);
+    const parsed = websiteSettingsSchema.safeParse(merged);
 
     if (!parsed.success) {
+      const flat = parsed.error.flatten();
+      const firstIssue = parsed.error.issues[0];
+      const fieldLabel = firstIssue
+        ? `${firstIssue.path.join(".")}: ${firstIssue.message}`
+        : "Validation failed";
+
       return NextResponse.json(
         {
-          error: "Validation failed",
-          details: parsed.error.flatten().fieldErrors,
+          error: fieldLabel,
+          details: flat.fieldErrors,
         },
         { status: 400 }
       );
     }
 
-    const updated = {
+    const updated: WebsiteSettings = {
       ...parsed.data,
+      company: {
+        ...parsed.data.company,
+        logoStoragePath: parsed.data.company.logoStoragePath || "",
+      },
       updatedAt: new Date().toISOString(),
     };
 
-    await db.collection("websiteSettings").doc("main").set(updated, { merge: true });
+    await db.collection("websiteSettings").doc("main").set(updated);
     revalidatePublicPages();
 
     return NextResponse.json({ settings: updated });
@@ -55,4 +71,12 @@ export async function PUT(request: Request) {
       { status: 500 }
     );
   }
+}
+
+export async function PUT(request: Request) {
+  return handleSaveSettings(request);
+}
+
+export async function PATCH(request: Request) {
+  return handleSaveSettings(request);
 }

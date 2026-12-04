@@ -28,6 +28,76 @@ function serializeDoc<T>(id: string, data: Record<string, unknown>): T {
   return result as T;
 }
 
+export function mergeWebsiteSettings(
+  base: WebsiteSettings,
+  incoming?: Partial<WebsiteSettings> | null
+): WebsiteSettings {
+  const data = incoming ?? {};
+  return {
+    company: {
+      ...base.company,
+      ...(data.company ?? {}),
+      phones:
+        data.company?.phones && data.company.phones.length > 0
+          ? data.company.phones
+          : base.company.phones,
+    },
+    homepage: {
+      ...base.homepage,
+      ...(data.homepage ?? {}),
+      aboutHighlights:
+        data.homepage?.aboutHighlights ?? base.homepage.aboutHighlights,
+      whyChoosePoints:
+        data.homepage?.whyChoosePoints ?? base.homepage.whyChoosePoints,
+    },
+    aboutPage: {
+      ...base.aboutPage,
+      ...(data.aboutPage ?? {}),
+      manufacturingCapabilities:
+        data.aboutPage?.manufacturingCapabilities ??
+        base.aboutPage.manufacturingCapabilities,
+    },
+    servicesPage: {
+      ...base.servicesPage,
+      ...(data.servicesPage ?? {}),
+      capabilities:
+        data.servicesPage?.capabilities ?? base.servicesPage.capabilities,
+      whyChoosePoints:
+        data.servicesPage?.whyChoosePoints ??
+        base.servicesPage.whyChoosePoints,
+      processSteps:
+        data.servicesPage?.processSteps ?? base.servicesPage.processSteps,
+    },
+    productsPage: {
+      ...base.productsPage,
+      ...(data.productsPage ?? {}),
+    },
+    galleryPage: {
+      ...base.galleryPage,
+      ...(data.galleryPage ?? {}),
+    },
+    contactPage: {
+      ...base.contactPage,
+      ...(data.contactPage ?? {}),
+    },
+    quotePage: {
+      ...base.quotePage,
+      ...(data.quotePage ?? {}),
+    },
+    footer: {
+      ...base.footer,
+      ...(data.footer ?? {}),
+    },
+    seo: {
+      ...base.seo,
+      ...(data.seo ?? {}),
+      keywords: data.seo?.keywords ?? base.seo.keywords,
+    },
+    updatedAt:
+      typeof data.updatedAt === "string" ? data.updatedAt : base.updatedAt,
+  };
+}
+
 export async function getWebsiteSettings(): Promise<WebsiteSettings> {
   if (!isFirebaseAdminConfigured()) {
     return DEFAULT_WEBSITE_SETTINGS;
@@ -43,36 +113,7 @@ export async function getWebsiteSettings(): Promise<WebsiteSettings> {
     }
 
     const data = snap.data() as Partial<WebsiteSettings>;
-    return {
-      company: {
-        ...DEFAULT_WEBSITE_SETTINGS.company,
-        ...(data.company ?? {}),
-        phones:
-          data.company?.phones && data.company.phones.length > 0
-            ? data.company.phones
-            : DEFAULT_WEBSITE_SETTINGS.company.phones,
-      },
-      homepage: {
-        ...DEFAULT_WEBSITE_SETTINGS.homepage,
-        ...(data.homepage ?? {}),
-      },
-      aboutPage: {
-        ...DEFAULT_WEBSITE_SETTINGS.aboutPage,
-        ...(data.aboutPage ?? {}),
-      },
-      footer: {
-        ...DEFAULT_WEBSITE_SETTINGS.footer,
-        ...(data.footer ?? {}),
-      },
-      seo: {
-        ...DEFAULT_WEBSITE_SETTINGS.seo,
-        ...(data.seo ?? {}),
-      },
-      updatedAt:
-        typeof data.updatedAt === "string"
-          ? data.updatedAt
-          : DEFAULT_WEBSITE_SETTINGS.updatedAt,
-    };
+    return mergeWebsiteSettings(DEFAULT_WEBSITE_SETTINGS, data);
   } catch {
     return DEFAULT_WEBSITE_SETTINGS;
   }

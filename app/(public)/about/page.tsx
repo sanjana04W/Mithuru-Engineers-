@@ -12,11 +12,13 @@ import { getWebsiteSettings } from "@/lib/firebase/firestore-server";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Mithuru Engineers in Narammala, Sri Lanka — industrial machinery manufacturers specializing in coir dust & fibre machinery and hydraulic engineering.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getWebsiteSettings();
+  return {
+    title: settings.aboutPage.heroTitle,
+    description: settings.aboutPage.heroSubtitle,
+  };
+}
 
 export default async function AboutPage() {
   const settings = await getWebsiteSettings();
@@ -28,7 +30,7 @@ export default async function AboutPage() {
       <section className="bg-brand-dark py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-brand-forest px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-light">
-            Company Profile
+            {aboutPage.heroBadge}
           </span>
           <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
             {aboutPage.heroTitle}
@@ -44,7 +46,7 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="font-heading text-2xl font-extrabold text-brand-dark sm:text-3xl">
-              Specialized Engineering for the Coir Dust & Fibre Sector
+              {aboutPage.introHeading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-secondary">
               {aboutPage.introduction}
@@ -66,8 +68,11 @@ export default async function AboutPage() {
 
           <div className="overflow-hidden rounded-2xl border border-brand-light bg-brand-tint shadow-soft">
             <img
-              src={aboutPage.workshopImage}
-              alt="Mithuru Engineers Fabrication and Hydraulic Workshop"
+              src={
+                aboutPage.workshopImage ||
+                "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp"
+              }
+              alt={`${settings.company.name} Fabrication and Hydraulic Workshop`}
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -83,7 +88,7 @@ export default async function AboutPage() {
                 <Factory className="h-6 w-6 text-brand-primary" />
               </div>
               <h2 className="mt-5 font-heading text-2xl font-bold text-brand-dark">
-                Manufacturing Capabilities
+                {aboutPage.capabilitiesHeading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                 {aboutPage.coirIndustrySolutions}
@@ -105,7 +110,7 @@ export default async function AboutPage() {
                 <Wrench className="h-6 w-6 text-brand-primary" />
               </div>
               <h2 className="mt-5 font-heading text-2xl font-bold text-brand-dark">
-                Hydraulic & Repair Engineering Services
+                {aboutPage.engineeringHeading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                 {aboutPage.engineeringServicesOverview}
@@ -140,7 +145,7 @@ export default async function AboutPage() {
                   <Target className="h-5 w-5 text-brand-light" />
                 </div>
                 <h2 className="font-heading text-2xl font-bold text-brand-dark">
-                  Our Mission
+                  {aboutPage.missionHeading}
                 </h2>
               </div>
               <p className="mt-4 text-base leading-relaxed text-ink-main">
@@ -154,7 +159,7 @@ export default async function AboutPage() {
                   <Compass className="h-5 w-5 text-white" />
                 </div>
                 <h2 className="font-heading text-2xl font-bold text-brand-dark">
-                  Our Vision
+                  {aboutPage.visionHeading}
                 </h2>
               </div>
               <p className="mt-4 text-base leading-relaxed text-ink-main">
@@ -170,10 +175,10 @@ export default async function AboutPage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-4 text-center sm:flex-row sm:text-left sm:px-6 lg:px-8">
           <div>
             <h2 className="font-heading text-2xl font-extrabold">
-              Discuss Your Machinery Requirements With Us
+              {aboutPage.ctaHeading}
             </h2>
             <p className="mt-1 text-sm text-brand-light/90">
-              Speak directly with our engineering team for specifications, custom builds, or repairs.
+              {aboutPage.ctaDescription}
             </p>
           </div>
           <div className="flex shrink-0 gap-3">

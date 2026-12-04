@@ -72,5 +72,14 @@ export async function DELETE(
   }
 
   await docRef.delete();
+  const notifSnap = await db
+    .collection("notifications")
+    .where("relatedId", "==", id)
+    .get();
+  if (!notifSnap.empty) {
+    const batch = db.batch();
+    notifSnap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
   return NextResponse.json({ deleted: true });
 }

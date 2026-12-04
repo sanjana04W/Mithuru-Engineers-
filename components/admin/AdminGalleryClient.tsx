@@ -102,7 +102,14 @@ export function AdminGalleryClient() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Save failed.");
+      if (!res.ok) {
+        const firstFieldErr = data.details
+          ? Object.values(data.details).flat()[0]
+          : null;
+        throw new Error(
+          (firstFieldErr as string) || data.error || "Save failed."
+        );
+      }
 
       toast.success(
         editingId ? "Gallery image updated." : "Gallery image added."
@@ -204,15 +211,15 @@ export function AdminGalleryClient() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4 shrink-0" />
           Add Single Image
         </button>
       </div>
 
       {/* Multi-Image Quick Uploader */}
-      <div className="rounded-2xl border border-brand-light bg-brand-tint/60 p-5 shadow-card">
+      <div className="rounded-2xl border border-brand-light bg-brand-tint/60 p-4 shadow-card sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-heading text-base font-bold text-brand-dark">
@@ -254,7 +261,7 @@ export function AdminGalleryClient() {
             key={cat}
             type="button"
             onClick={() => setCategoryFilter(cat)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               categoryFilter === cat
                 ? "bg-brand-primary text-white"
                 : "border border-surface-border bg-white text-brand-dark hover:bg-brand-tint"
@@ -269,7 +276,7 @@ export function AdminGalleryClient() {
       {loading ? (
         <div className="h-56 animate-pulse rounded-2xl border border-surface-border bg-white" />
       ) : filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((item) => (
             <div
               key={item.id}
@@ -281,13 +288,13 @@ export function AdminGalleryClient() {
                   alt={item.title}
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-dark/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                <span className="absolute left-2 top-2 max-w-[58%] truncate rounded-full bg-brand-dark/90 px-2 py-0.5 text-[10px] font-semibold text-white sm:left-2.5 sm:top-2.5 sm:px-2.5 sm:text-[11px]">
                   {item.category}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleToggleStatus(item)}
-                  className={`absolute right-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold sm:right-2.5 sm:top-2.5 sm:px-2.5 sm:text-[11px] ${
                     item.status === "Active"
                       ? "bg-brand-light text-brand-dark"
                       : "bg-gray-200 text-gray-700"
@@ -296,31 +303,31 @@ export function AdminGalleryClient() {
                   {item.status}
                 </button>
               </div>
-              <div className="flex flex-1 flex-col p-4">
-                <h3 className="font-heading text-sm font-bold text-brand-dark">
+              <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+                <h3 className="line-clamp-2 font-heading text-xs font-bold leading-snug text-brand-dark sm:text-sm">
                   {item.title}
                 </h3>
                 {item.description ? (
-                  <p className="mt-1 line-clamp-2 flex-1 text-xs text-ink-secondary">
+                  <p className="mt-1 hidden line-clamp-2 flex-1 text-xs text-ink-secondary sm:block">
                     {item.description}
                   </p>
                 ) : (
                   <div className="flex-1" />
                 )}
-                <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-2.5 text-xs text-ink-secondary">
-                  <span>Order: {item.displayOrder}</span>
-                  <div className="flex gap-1.5">
+                <div className="mt-2.5 flex items-center justify-between border-t border-surface-border pt-2 text-[11px] text-ink-secondary sm:mt-3 sm:pt-2.5 sm:text-xs">
+                  <span className="whitespace-nowrap">Order: {item.displayOrder}</span>
+                  <div className="flex gap-1 sm:gap-1.5">
                     <button
                       type="button"
                       onClick={() => openEdit(item)}
-                      className="rounded-lg border p-1.5 text-brand-dark hover:bg-brand-tint"
+                      className="rounded-lg border p-1 text-brand-dark hover:bg-brand-tint sm:p-1.5"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(item)}
-                      className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                      className="rounded-lg border border-red-200 p-1 text-red-600 hover:bg-red-50 sm:p-1.5"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

@@ -5,17 +5,25 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
+import { buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import { publicInquirySchema } from "@/lib/validations/schemas";
 import type { z } from "zod";
 
 type InquiryFormValues = z.infer<typeof publicInquirySchema>;
 
+interface ContactFormClientProps {
+  defaultSubject?: string;
+  whatsappNumber?: string;
+  whatsappInternational?: string;
+}
+
 export function ContactFormClient({
   defaultSubject = "",
-}: {
-  defaultSubject?: string;
-}) {
+  whatsappNumber = "070 333 3191",
+  whatsappInternational = "+94703333191",
+}: ContactFormClientProps) {
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const whatsappUrl = buildWhatsAppUrl(whatsappInternational);
 
   const {
     register,
@@ -48,7 +56,7 @@ export function ContactFormClient({
       }
 
       setSubmittedRef(data.referenceId || "Submitted");
-      toast.success("Your inquiry has been sent to Mithuru Engineers.");
+      toast.success("Thank you! Your message has been sent to Mithuru Engineers.");
       reset({
         customerName: "",
         phone: "",
@@ -64,161 +72,168 @@ export function ContactFormClient({
   return (
     <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-card sm:p-8">
       <h2 className="font-heading text-2xl font-extrabold text-brand-dark">
-        Send Us an Inquiry
+        Send Us a Message
       </h2>
       <p className="mt-1 text-sm text-ink-secondary">
-        Fill out the form below and our engineering team will respond promptly.
+        Fill in your details and our engineering team will respond promptly.
       </p>
 
       {submittedRef ? (
-        <div className="mt-6 rounded-xl border border-brand-primary/30 bg-brand-tint p-5">
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-primary" />
+        <div className="mt-6 rounded-2xl border border-brand-primary/30 bg-brand-tint px-6 py-10 text-center sm:px-10 sm:py-12">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-light text-brand-primary shadow-sm">
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          <h3 className="mt-4 font-heading text-2xl font-extrabold text-brand-dark">
+            Thank You!
+          </h3>
+          <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-ink-secondary">
+            Your message has been received (Ref:{" "}
+            <span className="font-mono font-bold text-brand-dark">
+              {submittedRef}
+            </span>
+            ). You can also chat with us on{" "}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand-secondary underline decoration-brand-primary/40 hover:text-brand-primary"
+            >
+              WhatsApp at {whatsappNumber}
+            </a>{" "}
+            for urgent engineering inquiries.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSubmittedRef(null)}
+            className="mt-6 inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-brand-primary/40 bg-white px-5 py-2.5 text-sm font-semibold text-brand-dark shadow-sm transition-colors hover:bg-brand-light"
+          >
+            Send Another Message
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5" noValidate>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <h3 className="font-heading text-base font-bold text-brand-dark">
-                Inquiry Received
-              </h3>
-              <p className="mt-1 text-sm text-ink-main">
-                Thank you for contacting Mithuru Engineers. Your reference ID is{" "}
-                <span className="font-mono font-bold text-brand-dark">
-                  {submittedRef}
-                </span>
-                .
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmittedRef(null)}
-                className="mt-3 text-xs font-semibold text-brand-primary hover:underline"
+              <label
+                htmlFor="customerName"
+                className="block text-sm font-semibold text-brand-dark"
               >
-                Submit another inquiry
-              </button>
+                Full Name <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="customerName"
+                type="text"
+                {...register("customerName")}
+                placeholder="Your full name"
+                className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              />
+              {errors.customerName ? (
+                <p className="mt-1 text-xs text-red-600">
+                  {errors.customerName.message}
+                </p>
+              ) : null}
+            </div>
+
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-sm font-semibold text-brand-dark"
+              >
+                Phone Number <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                {...register("phone")}
+                placeholder="e.g. 077 123 4567"
+                className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              />
+              {errors.phone ? (
+                <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+              ) : null}
             </div>
           </div>
-        </div>
-      ) : null}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5" noValidate>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="customerName"
-              className="block text-sm font-semibold text-brand-dark"
-            >
-              Full Name <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="customerName"
-              type="text"
-              {...register("customerName")}
-              placeholder="Your full name"
-              className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
-            />
-            {errors.customerName ? (
-              <p className="mt-1 text-xs text-red-600">
-                {errors.customerName.message}
-              </p>
-            ) : null}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-semibold text-brand-dark"
+              >
+                Email Address <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                {...register("email")}
+                placeholder="you@example.com"
+                className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              />
+              {errors.email ? (
+                <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+              ) : null}
+            </div>
+
+            <div>
+              <label
+                htmlFor="subject"
+                className="block text-sm font-semibold text-brand-dark"
+              >
+                Subject <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="subject"
+                type="text"
+                {...register("subject")}
+                placeholder="Machinery inquiry or service request"
+                className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
+              />
+              {errors.subject ? (
+                <p className="mt-1 text-xs text-red-600">
+                  {errors.subject.message}
+                </p>
+              ) : null}
+            </div>
           </div>
 
           <div>
             <label
-              htmlFor="phone"
+              htmlFor="message"
               className="block text-sm font-semibold text-brand-dark"
             >
-              Phone Number <span className="text-red-600">*</span>
+              Message <span className="text-red-600">*</span>
             </label>
-            <input
-              id="phone"
-              type="tel"
-              {...register("phone")}
-              placeholder="e.g. 077 123 4567"
+            <textarea
+              id="message"
+              rows={5}
+              {...register("message")}
+              placeholder="Tell us about your machinery requirements, production needs, or repair inquiry..."
               className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
             />
-            {errors.phone ? (
-              <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-semibold text-brand-dark"
-            >
-              Email Address <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="email"
-              type="email"
-              {...register("email")}
-              placeholder="you@example.com"
-              className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
-            />
-            {errors.email ? (
-              <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
+            {errors.message ? (
+              <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>
             ) : null}
           </div>
 
-          <div>
-            <label
-              htmlFor="subject"
-              className="block text-sm font-semibold text-brand-dark"
-            >
-              Subject <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="subject"
-              type="text"
-              {...register("subject")}
-              placeholder="Machinery inquiry or service request"
-              className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
-            />
-            {errors.subject ? (
-              <p className="mt-1 text-xs text-red-600">
-                {errors.subject.message}
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="message"
-            className="block text-sm font-semibold text-brand-dark"
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-secondary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
-            Message <span className="text-red-600">*</span>
-          </label>
-          <textarea
-            id="message"
-            rows={5}
-            {...register("message")}
-            placeholder="Tell us about your machinery requirements, production needs, or repair inquiry..."
-            className="mt-1.5 w-full rounded-xl border border-surface-border px-4 py-2.5 text-sm text-ink-main focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
-          />
-          {errors.message ? (
-            <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>
-          ) : null}
-        </div>
-
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-secondary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Sending Inquiry...
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" />
-              Submit Inquiry
-            </>
-          )}
-        </button>
-      </form>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Sending Message...
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4" />
+                Send Message
+              </>
+            )}
+          </button>
+        </form>
+      )}
     </div>
   );
 }

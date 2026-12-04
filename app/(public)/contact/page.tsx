@@ -12,11 +12,13 @@ import { buildTelHref, buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Contact Mithuru Engineers at Katupotha Road, Kadahapola, Narammala, Sri Lanka. Call Indika or Chinthana, send an inquiry, or chat on WhatsApp.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getWebsiteSettings();
+  return {
+    title: settings.contactPage.heroTitle,
+    description: settings.contactPage.heroSubtitle,
+  };
+}
 
 export default async function ContactPage({
   searchParams,
@@ -38,13 +40,13 @@ export default async function ContactPage({
       <section className="bg-brand-dark py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-brand-forest px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-light">
-            Get in Touch
+            {settings.contactPage.heroBadge}
           </span>
           <h1 className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Contact Mithuru Engineers
+            {settings.contactPage.heroTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-brand-light/90 sm:text-lg">
-            Reach our engineering team directly by phone, WhatsApp, email, or send us an inquiry online.
+            {settings.contactPage.heroSubtitle}
           </p>
         </div>
       </section>
@@ -130,15 +132,17 @@ export default async function ContactPage({
                     <MessageCircle className="h-4 w-4" />
                     Chat on WhatsApp
                   </a>
-                  <a
-                    href={settings.company.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-dark/20 bg-white px-4 py-3 text-sm font-semibold text-brand-dark hover:bg-brand-tint"
-                  >
-                    Facebook
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  {settings.company.facebookUrl ? (
+                    <a
+                      href={settings.company.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-dark/20 bg-white px-4 py-3 text-sm font-semibold text-brand-dark hover:bg-brand-tint"
+                    >
+                      Facebook
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
 
@@ -172,7 +176,11 @@ export default async function ContactPage({
 
             {/* Contact Form */}
             <div className="lg:col-span-7">
-              <ContactFormClient defaultSubject={subject ?? ""} />
+              <ContactFormClient
+                defaultSubject={subject ?? ""}
+                whatsappNumber={settings.company.whatsappNumber}
+                whatsappInternational={settings.company.whatsappInternational}
+              />
             </div>
           </div>
         </div>

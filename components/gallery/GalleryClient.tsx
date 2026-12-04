@@ -69,7 +69,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
                 setSelectedCategory(category);
                 setLightboxIndex(null);
               }}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                 active
                   ? "bg-brand-primary text-white shadow-sm"
                   : "border border-surface-border bg-brand-tint/60 text-brand-dark hover:bg-brand-light"
@@ -83,7 +83,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
 
       {/* Gallery Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {filtered.map((item, idx) => (
             <button
               key={item.id}
@@ -99,20 +99,20 @@ export function GalleryClient({ items }: GalleryClientProps) {
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-brand-dark/0 transition-colors group-hover:bg-brand-dark/30">
-                  <span className="flex h-11 w-11 scale-90 items-center justify-center rounded-full bg-white text-brand-dark opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100">
-                    <ZoomIn className="h-5 w-5" />
+                  <span className="flex h-10 w-10 scale-90 items-center justify-center rounded-full bg-white text-brand-dark opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100 sm:h-11 sm:w-11">
+                    <ZoomIn className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                 </div>
-                <span className="absolute left-3 top-3 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-brand-dark/90 px-2 py-0.5 text-[10px] font-semibold text-white sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">
                   {item.category}
                 </span>
               </div>
-              <div className="p-4">
-                <h3 className="font-heading text-base font-bold text-brand-dark">
+              <div className="p-2.5 sm:p-4">
+                <h3 className="line-clamp-2 font-heading text-xs font-bold leading-snug text-brand-dark sm:text-base">
                   {item.title}
                 </h3>
                 {item.description ? (
-                  <p className="mt-1 line-clamp-2 text-xs text-ink-secondary">
+                  <p className="mt-1 hidden line-clamp-2 text-xs text-ink-secondary sm:block">
                     {item.description}
                   </p>
                 ) : null}

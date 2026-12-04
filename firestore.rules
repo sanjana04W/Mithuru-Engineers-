@@ -54,6 +54,12 @@ service cloud.firestore {
       allow create: if false;
     }
 
+    // Admin Notifications: read and managed by authenticated admins
+    match /notifications/{notificationId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
     // Deny all other collections by default
     match /{document=**} {
       allow read, write: if false;

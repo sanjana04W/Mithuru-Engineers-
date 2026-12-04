@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { KeyRound, Loader2, Plus, Save, X } from "lucide-react";
 import { toast } from "sonner";
@@ -14,6 +15,7 @@ export function AdminSettingsClient({
 }: {
   currentAdmin: AdminUser;
 }) {
+  const router = useRouter();
   const [settings, setSettings] = useState<WebsiteSettings>(
     DEFAULT_WEBSITE_SETTINGS
   );
@@ -46,14 +48,28 @@ export function AdminSettingsClient({
     e.preventDefault();
     setSavingCompany(true);
     try {
+      const cleanedCompany = {
+        ...settings.company,
+        phones: settings.company.phones.filter(
+          (p) => p.name.trim() && p.number.trim()
+        ),
+      };
       const res = await fetch("/api/admin/content", {
-        method: "PUT",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(settings),
+        body: JSON.stringify({ company: cleanedCompany }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to save settings.");
+      if (!res.ok) {
+        const firstFieldErr = data.details
+          ? Object.values(data.details).flat()[0]
+          : null;
+        throw new Error(
+          data.error || (firstFieldErr as string) || "Failed to save settings."
+        );
+      }
       setSettings(data.settings);
+      router.refresh();
       toast.success("Company & website settings saved.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to save.");
@@ -73,6 +89,7 @@ export function AdminSettingsClient({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update profile.");
+      router.refresh();
       toast.success("Admin profile updated.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Profile update failed.");
@@ -120,19 +137,19 @@ export function AdminSettingsClient({
         onSubmit={handleSaveCompanySettings}
         className="space-y-6 rounded-2xl border border-surface-border bg-white p-6 shadow-card"
       >
-        <div className="flex items-center justify-between border-b border-surface-border pb-4">
+        <div className="flex flex-col items-start gap-3 border-b border-surface-border pb-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-heading text-lg font-bold text-brand-dark">
             Company Profile & Contact Preferences
           </h2>
           <button
             type="submit"
             disabled={savingCompany}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white hover:bg-brand-secondary disabled:opacity-60"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white hover:bg-brand-secondary disabled:opacity-60"
           >
             {savingCompany ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
             ) : (
-              <Save className="h-4 w-4" />
+              <Save className="h-4 w-4 shrink-0" />
             )}
             Save Company Settings
           </button>
@@ -166,6 +183,22 @@ export function AdminSettingsClient({
                 setSettings((prev) => ({
                   ...prev,
                   company: { ...prev.company, tagline: e.target.value },
+                }))
+              }
+              className="mt-1 w-full rounded-xl border border-surface-border px-3.5 py-2 text-sm"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-sm font-semibold text-brand-dark">
+              Navigation Bar Short Tagline
+            </label>
+            <input
+              type="text"
+              value={settings.company.navbarTagline}
+              onChange={(e) =>
+                setSettings((prev) => ({
+                  ...prev,
+                  company: { ...prev.company, navbarTagline: e.target.value },
                 }))
               }
               className="mt-1 w-full rounded-xl border border-surface-border px-3.5 py-2 text-sm"
@@ -337,7 +370,7 @@ export function AdminSettingsClient({
           </div>
 
           {settings.company.phones.map((phone, idx) => (
-            <div key={idx} className="flex gap-2">
+            <div key={idx} className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 placeholder="Contact Name (e.g. Indika)"
@@ -352,37 +385,40 @@ export function AdminSettingsClient({
                 }}
                 className="flex-1 rounded-xl border border-surface-border px-3 py-2 text-sm"
               />
-              <input
-                type="text"
-                placeholder="Phone Number"
-                value={phone.number}
-                onChange={(e) => {
-                  const copy = [...settings.company.phones];
-                  copy[idx] = { ...copy[idx]!, number: e.target.value };
-                  setSettings((prev) => ({
-                    ...prev,
-                    company: { ...prev.company, phones: copy },
-                  }));
-                }}
-                className="flex-1 rounded-xl border border-surface-border px-3 py-2 text-sm"
-              />
-              {settings.company.phones.length > 1 ? (
-                <button
-                  type="button"
-                  onClick={() =>
+              <div className="flex flex-1 gap-2">
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  value={phone.number}
+                  onChange={(e) => {
+                    const copy = [...settings.company.phones];
+                    copy[idx] = { ...copy[idx]!, number: e.target.value };
                     setSettings((prev) => ({
                       ...prev,
-                      company: {
-                        ...prev.company,
-                        phones: prev.company.phones.filter((_, i) => i !== idx),
-                      },
-                    }))
-                  }
-                  className="rounded-lg border px-2.5 text-red-600"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : null}
+                      company: { ...prev.company, phones: copy },
+                    }));
+                  }}
+                  className="flex-1 rounded-xl border border-surface-border px-3 py-2 text-sm"
+                />
+                {settings.company.phones.length > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSettings((prev) => ({
+                        ...prev,
+                        company: {
+                          ...prev.company,
+                          phones: prev.company.phones.filter((_, i) => i !== idx),
+                        },
+                      }))
+                    }
+                    className="rounded-lg border px-2.5 text-red-600"
+                    aria-label="Remove phone number"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                ) : null}
+              </div>
             </div>
           ))}
         </div>

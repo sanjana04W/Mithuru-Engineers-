@@ -71,6 +71,18 @@ export async function POST(request: Request) {
 
     const docRef = await db.collection("inquiries").add(docData);
 
+    await db.collection("notifications").add({
+      type: "inquiry",
+      title: `New Message: ${parsed.data.subject}`,
+      senderName: parsed.data.customerName,
+      preview: parsed.data.message.slice(0, 120),
+      referenceId,
+      relatedId: docRef.id,
+      href: "/admin/inquiries",
+      read: false,
+      createdAt: now,
+    });
+
     return NextResponse.json(
       {
         id: docRef.id,

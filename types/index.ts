@@ -137,6 +137,7 @@ export interface WebsiteSettings {
   company: {
     name: string;
     tagline: string;
+    navbarTagline: string;
     logoUrl: string;
     logoStoragePath?: string;
     primaryAddress: string;
@@ -148,22 +149,28 @@ export interface WebsiteSettings {
     phones: PhoneContact[];
   };
   homepage: {
+    heroBadge: string;
     heroHeading: string;
     heroSubtitle: string;
     heroDescription: string;
     heroImage: string;
     heroPrimaryCtaText: string;
     heroSecondaryCtaText: string;
+    aboutBadge: string;
     aboutHeading: string;
     aboutDescription: string;
     aboutImage: string;
     aboutHighlights: string[];
+    productsBadge: string;
     productsHeading: string;
     productsSubheading: string;
+    servicesBadge: string;
     servicesHeading: string;
     servicesSubheading: string;
+    whyChooseBadge: string;
     whyChooseHeading: string;
     whyChoosePoints: Array<{ title: string; description: string }>;
+    galleryBadge: string;
     galleryHeading: string;
     ctaHeading: string;
     ctaDescription: string;
@@ -173,16 +180,73 @@ export interface WebsiteSettings {
     showGallerySection: boolean;
   };
   aboutPage: {
+    heroBadge: string;
     heroTitle: string;
     heroSubtitle: string;
+    introHeading: string;
     introduction: string;
     description: string;
+    capabilitiesHeading: string;
     manufacturingCapabilities: string[];
     coirIndustrySolutions: string;
+    engineeringHeading: string;
     engineeringServicesOverview: string;
+    missionHeading: string;
     mission: string;
+    visionHeading: string;
     vision: string;
     workshopImage: string;
+    ctaHeading: string;
+    ctaDescription: string;
+  };
+  servicesPage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    heroImage: string;
+    coreBadge: string;
+    coreHeading: string;
+    coreSubheading: string;
+    capabilitiesBadge: string;
+    capabilitiesHeading: string;
+    capabilitiesSubheading: string;
+    capabilities: Array<{
+      title: string;
+      category: ProductCategory;
+      image: string;
+      description: string;
+    }>;
+    whyChooseBadge: string;
+    whyChooseHeading: string;
+    whyChoosePoints: Array<{ title: string; description: string }>;
+    processBadge: string;
+    processHeading: string;
+    processSubheading: string;
+    processSteps: Array<{ step: string; title: string; description: string }>;
+    ctaHeading: string;
+    ctaDescription: string;
+  };
+  productsPage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+  };
+  galleryPage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+  };
+  contactPage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+  };
+  quotePage: {
+    heroBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    asideHeading: string;
+    asideDescription: string;
   };
   footer: {
     description: string;
@@ -195,6 +259,22 @@ export interface WebsiteSettings {
     ogImage: string;
   };
   updatedAt: string;
+}
+
+export type NotificationType = "inquiry" | "quotation";
+
+export interface AdminNotification {
+  id: string;
+  type: NotificationType;
+  title: string;
+  senderName: string;
+  preview: string;
+  referenceId: string;
+  relatedId: string;
+  href: string;
+  read: boolean;
+  createdAt: string;
+  readAt?: string;
 }
 
 export interface DashboardStats {

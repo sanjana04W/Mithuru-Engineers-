@@ -28,17 +28,19 @@ export function Footer({ settings, logoUrl, services }: FooterProps) {
             <p className="text-sm leading-relaxed text-brand-light/90">
               {settings.footer.description}
             </p>
-            <div className="pt-1">
-              <a
-                href={settings.company.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-brand-forest px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-primary"
-              >
-                Facebook Official Page
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
+            {settings.company.facebookUrl ? (
+              <div className="pt-1">
+                <a
+                  href={settings.company.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-brand-forest px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-primary"
+                >
+                  Facebook Official Page
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ) : null}
           </div>
 
           {/* Quick Navigation */}

@@ -50,11 +50,10 @@ export default async function HomePage() {
     email: settings.company.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Katupotha Road, Kadahapola",
-      addressLocality: "Narammala",
+      streetAddress: settings.company.primaryAddress,
       addressCountry: "LK",
     },
-    sameAs: [settings.company.facebookUrl],
+    sameAs: settings.company.facebookUrl ? [settings.company.facebookUrl] : [],
   };
 
   return (
@@ -68,8 +67,11 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-brand-dark text-white">
         <div className="absolute inset-0">
           <img
-            src={settings.homepage.heroImage}
-            alt="Mithuru Engineers Industrial Coir Dust Machinery"
+            src={
+              settings.homepage.heroImage ||
+              "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp"
+            }
+            alt={`${settings.company.name} Industrial Coir Dust Machinery`}
             className="h-full w-full object-cover opacity-35"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-forest/75" />
@@ -79,7 +81,7 @@ export default async function HomePage() {
           <div className="max-w-3xl animate-fade-up">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-primary/40 bg-brand-forest/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-light">
               <Cog className="h-3.5 w-3.5 text-brand-primary" />
-              Sri Lankan Industrial Machinery Manufacturer
+              {settings.homepage.heroBadge}
             </div>
 
             <h1 className="mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
@@ -94,17 +96,17 @@ export default async function HomePage() {
               {settings.homepage.heroDescription}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-light"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-brand-secondary focus:outline-none focus:ring-2 focus:ring-brand-light sm:px-6 sm:py-3.5"
               >
                 {settings.homepage.heroPrimaryCtaText}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-brand-dark"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-brand-dark sm:px-6 sm:py-3.5"
               >
                 {settings.homepage.heroSecondaryCtaText}
               </Link>
@@ -118,8 +120,11 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl border border-brand-light bg-brand-tint shadow-soft">
             <img
-              src={settings.homepage.aboutImage}
-              alt="Mithuru Engineers Machinery Manufacturing Workshop"
+              src={
+                settings.homepage.aboutImage ||
+                "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp"
+              }
+              alt={`${settings.company.name} Machinery Manufacturing Workshop`}
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -127,7 +132,7 @@ export default async function HomePage() {
 
           <div>
             <span className="inline-block rounded-full bg-brand-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-              About Mithuru Engineers
+              {settings.homepage.aboutBadge}
             </span>
             <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
               {settings.homepage.aboutHeading}
@@ -173,7 +178,7 @@ export default async function HomePage() {
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <span className="inline-block rounded-full bg-brand-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-                  Machinery Catalog
+                  {settings.homepage.productsBadge}
                 </span>
                 <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
                   {settings.homepage.productsHeading}
@@ -192,7 +197,7 @@ export default async function HomePage() {
             </div>
 
             {showcasedProducts.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
                 {showcasedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -231,7 +236,7 @@ export default async function HomePage() {
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <span className="inline-block rounded-full bg-brand-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-                  Industrial Expertise
+                  {settings.homepage.servicesBadge}
                 </span>
                 <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
                   {settings.homepage.servicesHeading}
@@ -250,7 +255,7 @@ export default async function HomePage() {
             </div>
 
             {services.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
                 {services.slice(0, 6).map((service, index) => {
                   const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length]!;
                   return (
@@ -258,33 +263,33 @@ export default async function HomePage() {
                       key={service.id}
                       className="flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card transition-all hover:border-brand-primary/40 hover:shadow-soft"
                     >
-                      <div className="relative h-44 w-full overflow-hidden bg-brand-tint">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-tint sm:h-44 sm:aspect-auto">
                         <img
                           src={service.image || "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp"}
                           alt={service.title}
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />
-                        <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-dark text-white shadow">
-                          <Icon className="h-5 w-5 text-brand-light" />
+                        <div className="absolute bottom-2 left-2 flex h-8 w-8 items-center justify-center rounded-lg bg-brand-dark text-white shadow sm:bottom-3 sm:left-3 sm:h-10 sm:w-10 sm:rounded-xl">
+                          <Icon className="h-4 w-4 text-brand-light sm:h-5 sm:w-5" />
                         </div>
                       </div>
-                      <div className="flex flex-1 flex-col p-5">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">
+                      <div className="flex flex-1 flex-col p-3 sm:p-5">
+                        <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-brand-primary sm:text-xs">
                           {service.category}
                         </span>
-                        <h3 className="mt-1 font-heading text-lg font-bold text-brand-dark">
+                        <h3 className="mt-1 font-heading text-sm font-bold leading-snug text-brand-dark sm:text-lg">
                           {service.title}
                         </h3>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">
+                        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-ink-secondary sm:mt-2 sm:line-clamp-3 sm:text-sm">
                           {service.shortDescription}
                         </p>
                         <Link
                           href="/services"
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-secondary hover:text-brand-primary"
+                          className="mt-3 inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-brand-secondary hover:text-brand-primary sm:mt-4 sm:gap-1.5 sm:text-sm"
                         >
                           Learn More
-                          <ArrowRight className="h-4 w-4" />
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                         </Link>
                       </div>
                     </div>
@@ -306,7 +311,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <span className="inline-block rounded-full bg-brand-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-                Engineering Reliability
+                {settings.homepage.whyChooseBadge}
               </span>
               <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
                 {settings.homepage.whyChooseHeading}
@@ -342,7 +347,7 @@ export default async function HomePage() {
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <span className="inline-block rounded-full bg-brand-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-                  Workshop & Machines
+                  {settings.homepage.galleryBadge}
                 </span>
                 <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-brand-dark sm:text-4xl">
                   {settings.homepage.galleryHeading}
@@ -358,7 +363,7 @@ export default async function HomePage() {
             </div>
 
             {gallery.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
                 {gallery.map((item) => (
                   <Link
                     key={item.id}
@@ -373,11 +378,11 @@ export default async function HomePage() {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <div className="border-t border-surface-border bg-white p-4">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary">
+                    <div className="border-t border-surface-border bg-white p-2.5 sm:p-4">
+                      <span className="block truncate text-[10px] font-semibold uppercase tracking-wider text-brand-primary sm:text-xs">
                         {item.category}
                       </span>
-                      <h3 className="mt-1 font-heading text-base font-bold text-brand-dark">
+                      <h3 className="mt-0.5 line-clamp-2 font-heading text-xs font-bold leading-snug text-brand-dark sm:mt-1 sm:text-base">
                         {item.title}
                       </h3>
                     </div>

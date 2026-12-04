@@ -104,7 +104,14 @@ export function AdminServicesClient() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Save failed.");
+      if (!res.ok) {
+        const firstFieldErr = data.details
+          ? Object.values(data.details).flat()[0]
+          : null;
+        throw new Error(
+          (firstFieldErr as string) || data.error || "Save failed."
+        );
+      }
 
       toast.success(
         editingId ? "Service updated successfully." : "Service added successfully."
@@ -169,9 +176,9 @@ export function AdminServicesClient() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-secondary"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4 shrink-0" />
           Add Service
         </button>
       </div>
@@ -179,36 +186,36 @@ export function AdminServicesClient() {
       {loading ? (
         <div className="h-56 animate-pulse rounded-2xl border border-surface-border bg-white" />
       ) : services.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
           {services.map((service) => (
             <div
               key={service.id}
               className="flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
             >
-              <div className="relative h-44 bg-brand-tint">
+              <div className="relative aspect-[4/3] bg-brand-tint sm:h-44 sm:aspect-auto">
                 <img
                   src={service.image}
                   alt={service.title}
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute left-2 top-2 rounded-full bg-brand-dark/90 px-2 py-0.5 text-[10px] font-semibold text-white sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">
                   Order: {service.displayOrder}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-brand-primary">
+              <div className="flex flex-1 flex-col p-3 sm:p-5">
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+                  <div className="min-w-0">
+                    <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-brand-primary sm:text-xs">
                       {service.category}
                     </span>
-                    <h2 className="mt-0.5 font-heading text-lg font-bold text-brand-dark">
+                    <h2 className="mt-0.5 line-clamp-2 font-heading text-xs font-bold leading-snug text-brand-dark sm:text-lg">
                       {service.title}
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(service)}
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                    className={`self-start rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-2.5 sm:text-xs ${
                       service.status === "Active"
                         ? "bg-brand-light text-brand-dark"
                         : "bg-gray-100 text-gray-600"
@@ -217,24 +224,24 @@ export function AdminServicesClient() {
                     {service.status}
                   </button>
                 </div>
-                <p className="mt-2 flex-1 text-sm text-ink-secondary line-clamp-3">
+                <p className="mt-1.5 hidden flex-1 text-sm text-ink-secondary line-clamp-3 sm:mt-2 sm:block">
                   {service.shortDescription}
                 </p>
-                <div className="mt-4 flex justify-end gap-2 border-t border-surface-border pt-3">
+                <div className="mt-3 flex justify-end gap-1.5 border-t border-surface-border pt-2.5 sm:mt-4 sm:gap-2 sm:pt-3">
                   <button
                     type="button"
                     onClick={() => openEdit(service)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-brand-dark hover:bg-brand-tint"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-surface-border px-2 py-1 text-[11px] font-semibold text-brand-dark hover:bg-brand-tint sm:px-3 sm:py-1.5 sm:text-xs"
                   >
-                    <Edit2 className="h-3.5 w-3.5" />
+                    <Edit2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(service)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-red-200 px-2 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50 sm:px-3 sm:py-1.5 sm:text-xs"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     Delete
                   </button>
                 </div>

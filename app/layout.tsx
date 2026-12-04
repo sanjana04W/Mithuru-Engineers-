@@ -10,6 +10,8 @@ import { Toaster } from "sonner";
 import { getWebsiteSettings } from "@/lib/firebase/firestore-server";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getWebsiteSettings();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

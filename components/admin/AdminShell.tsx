@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { AdminNotificationsBell } from "@/components/admin/AdminNotificationsBell";
 import { CompanyLogo } from "@/components/layout/CompanyLogo";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
 import type { AdminUser } from "@/types";
@@ -218,29 +219,34 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-surface-border bg-white px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-surface-border bg-white px-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-surface-border p-2 text-brand-dark hover:bg-brand-tint lg:hidden"
+              className="shrink-0 rounded-lg border border-surface-border p-2 text-brand-dark hover:bg-brand-tint lg:hidden"
               aria-label="Open admin navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-heading text-sm font-bold text-brand-dark sm:text-base">
-              {companyName} Management Portal
+            <span className="truncate font-heading text-sm font-bold text-brand-dark sm:text-base">
+              <span className="sm:hidden">Admin Portal</span>
+              <span className="hidden sm:inline">
+                {companyName} Management Portal
+              </span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
+            <AdminNotificationsBell />
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-brand-primary/30 bg-brand-tint px-3 py-1.5 text-xs font-semibold text-brand-dark hover:bg-brand-light"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-brand-primary/30 bg-brand-tint px-3 py-1.5 text-xs font-semibold text-brand-dark hover:bg-brand-light"
             >
-              View Public Site
-              <ExternalLink className="h-3.5 w-3.5" />
+              <span className="sm:hidden">View Site</span>
+              <span className="hidden sm:inline">View Public Site</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </div>
         </header>

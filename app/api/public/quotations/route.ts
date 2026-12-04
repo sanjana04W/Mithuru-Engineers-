@@ -88,6 +88,18 @@ export async function POST(request: Request) {
 
     const docRef = await db.collection("quotations").add(docData);
 
+    await db.collection("notifications").add({
+      type: "quotation",
+      title: `New Quotation: ${resolvedProductName}`,
+      senderName: parsed.data.customerName,
+      preview: `Qty: ${parsed.data.quantity}${parsed.data.message ? ` · ${parsed.data.message.slice(0, 90)}` : ""}`,
+      referenceId,
+      relatedId: docRef.id,
+      href: "/admin/quotations",
+      read: false,
+      createdAt: now,
+    });
+
     return NextResponse.json(
       {
         id: docRef.id,

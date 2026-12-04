@@ -2,9 +2,17 @@ import { z } from "zod";
 import {
   GALLERY_CATEGORIES,
   INQUIRY_STATUSES,
-  PRODUCT_CATEGORIES,
   QUOTATION_STATUSES,
 } from "@/lib/constants/defaults";
+
+const productCategoryEnum = z.enum([
+  "Grow Bag Machines",
+  "5kg Bale Machines",
+  "Coir Dust Brick Machines",
+  "Coir Dust Cube Machines",
+  "Cube Drilling Machines",
+  "Hydraulic Pressing Machines",
+]);
 
 export const productSchema = z.object({
   name: z.string().trim().min(2, "Product name must be at least 2 characters").max(120),
@@ -14,7 +22,7 @@ export const productSchema = z.object({
     .min(2, "Slug must be at least 2 characters")
     .max(140)
     .regex(/^[a-z0-9-]+$/, "Slug must contain lowercase letters, numbers, and hyphens only"),
-  category: z.enum(PRODUCT_CATEGORIES as [string, ...string[]]),
+  category: productCategoryEnum,
   shortDescription: z
     .string()
     .trim()
@@ -112,12 +120,13 @@ export const websiteSettingsSchema = z.object({
   company: z.object({
     name: z.string().trim().min(2).max(120),
     tagline: z.string().trim().min(2).max(200),
+    navbarTagline: z.string().trim().min(2).max(120),
     logoUrl: z.string().trim().default(""),
     logoStoragePath: z.string().trim().optional(),
     primaryAddress: z.string().trim().min(5).max(300),
     secondaryAddress: z.string().trim().max(300).default(""),
     email: z.string().trim().email().max(150),
-    facebookUrl: z.string().trim().url().max(300),
+    facebookUrl: z.union([z.literal(""), z.string().trim().url().max(300)]),
     whatsappNumber: z.string().trim().min(7).max(30),
     whatsappInternational: z.string().trim().min(8).max(30),
     phones: z
@@ -130,20 +139,25 @@ export const websiteSettingsSchema = z.object({
       .min(1),
   }),
   homepage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
     heroHeading: z.string().trim().min(4).max(180),
     heroSubtitle: z.string().trim().min(4).max(240),
     heroDescription: z.string().trim().min(10).max(600),
-    heroImage: z.string().trim().min(1),
+    heroImage: z.string().trim().default(""),
     heroPrimaryCtaText: z.string().trim().min(2).max(60),
     heroSecondaryCtaText: z.string().trim().min(2).max(60),
+    aboutBadge: z.string().trim().min(2).max(120),
     aboutHeading: z.string().trim().min(4).max(160),
     aboutDescription: z.string().trim().min(10).max(1000),
-    aboutImage: z.string().trim().min(1),
+    aboutImage: z.string().trim().default(""),
     aboutHighlights: z.array(z.string().trim().min(2).max(240)),
+    productsBadge: z.string().trim().min(2).max(120),
     productsHeading: z.string().trim().min(2).max(120),
     productsSubheading: z.string().trim().min(4).max(300),
+    servicesBadge: z.string().trim().min(2).max(120),
     servicesHeading: z.string().trim().min(2).max(120),
     servicesSubheading: z.string().trim().min(4).max(300),
+    whyChooseBadge: z.string().trim().min(2).max(120),
     whyChooseHeading: z.string().trim().min(2).max(120),
     whyChoosePoints: z.array(
       z.object({
@@ -151,6 +165,7 @@ export const websiteSettingsSchema = z.object({
         description: z.string().trim().min(5).max(400),
       })
     ),
+    galleryBadge: z.string().trim().min(2).max(120),
     galleryHeading: z.string().trim().min(2).max(120),
     ctaHeading: z.string().trim().min(2).max(160),
     ctaDescription: z.string().trim().min(5).max(500),
@@ -160,16 +175,86 @@ export const websiteSettingsSchema = z.object({
     showGallerySection: z.boolean(),
   }),
   aboutPage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
     heroTitle: z.string().trim().min(2).max(120),
     heroSubtitle: z.string().trim().min(4).max(300),
+    introHeading: z.string().trim().min(2).max(180),
     introduction: z.string().trim().min(10).max(2000),
     description: z.string().trim().min(10).max(2000),
+    capabilitiesHeading: z.string().trim().min(2).max(160),
     manufacturingCapabilities: z.array(z.string().trim().min(2).max(200)),
     coirIndustrySolutions: z.string().trim().min(10).max(2000),
+    engineeringHeading: z.string().trim().min(2).max(160),
     engineeringServicesOverview: z.string().trim().min(10).max(2000),
+    missionHeading: z.string().trim().min(2).max(120),
     mission: z.string().trim().min(10).max(600),
+    visionHeading: z.string().trim().min(2).max(120),
     vision: z.string().trim().min(10).max(600),
-    workshopImage: z.string().trim().min(1),
+    workshopImage: z.string().trim().default(""),
+    ctaHeading: z.string().trim().min(2).max(160),
+    ctaDescription: z.string().trim().min(5).max(500),
+  }),
+  servicesPage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(600),
+    heroImage: z.string().trim().default(""),
+    coreBadge: z.string().trim().min(2).max(120),
+    coreHeading: z.string().trim().min(2).max(160),
+    coreSubheading: z.string().trim().min(4).max(400),
+    capabilitiesBadge: z.string().trim().min(2).max(120),
+    capabilitiesHeading: z.string().trim().min(2).max(160),
+    capabilitiesSubheading: z.string().trim().min(4).max(400),
+    capabilities: z.array(
+      z.object({
+        title: z.string().trim().min(2).max(140),
+        category: productCategoryEnum,
+        image: z.string().trim().min(1),
+        description: z.string().trim().min(5).max(400),
+      })
+    ),
+    whyChooseBadge: z.string().trim().min(2).max(120),
+    whyChooseHeading: z.string().trim().min(2).max(160),
+    whyChoosePoints: z.array(
+      z.object({
+        title: z.string().trim().min(2).max(140),
+        description: z.string().trim().min(5).max(400),
+      })
+    ),
+    processBadge: z.string().trim().min(2).max(120),
+    processHeading: z.string().trim().min(2).max(160),
+    processSubheading: z.string().trim().min(4).max(400),
+    processSteps: z.array(
+      z.object({
+        step: z.string().trim().min(1).max(20),
+        title: z.string().trim().min(2).max(140),
+        description: z.string().trim().min(5).max(400),
+      })
+    ),
+    ctaHeading: z.string().trim().min(2).max(160),
+    ctaDescription: z.string().trim().min(5).max(500),
+  }),
+  productsPage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(400),
+  }),
+  galleryPage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(400),
+  }),
+  contactPage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(400),
+  }),
+  quotePage: z.object({
+    heroBadge: z.string().trim().min(2).max(120),
+    heroTitle: z.string().trim().min(2).max(120),
+    heroSubtitle: z.string().trim().min(4).max(400),
+    asideHeading: z.string().trim().min(2).max(140),
+    asideDescription: z.string().trim().min(5).max(600),
   }),
   footer: z.object({
     description: z.string().trim().min(10).max(500),
@@ -179,7 +264,7 @@ export const websiteSettingsSchema = z.object({
     siteTitle: z.string().trim().min(4).max(160),
     metaDescription: z.string().trim().min(10).max(320),
     keywords: z.array(z.string().trim().min(2).max(80)),
-    ogImage: z.string().trim().min(1),
+    ogImage: z.string().trim().default(""),
   }),
 });
 

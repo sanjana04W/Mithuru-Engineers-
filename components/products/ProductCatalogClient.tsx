@@ -75,7 +75,7 @@ export function ProductCatalogClient({
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                   active
                     ? "bg-brand-primary text-white shadow-sm"
                     : "border border-surface-border bg-brand-tint/60 text-brand-dark hover:bg-brand-light"
@@ -90,7 +90,7 @@ export function ProductCatalogClient({
 
       {/* Product Grid */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}

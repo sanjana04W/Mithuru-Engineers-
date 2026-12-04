@@ -1,6 +1,13 @@
 import { revalidatePath } from "next/cache";
 
 export function revalidatePublicPages(extraPaths: string[] = []) {
+  try {
+    revalidatePath("/", "layout");
+    revalidatePath("/admin", "layout");
+  } catch {
+    // Ignore revalidation errors outside request context
+  }
+
   const basePaths = [
     "/",
     "/about",

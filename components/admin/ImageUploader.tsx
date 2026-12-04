@@ -112,11 +112,11 @@ export function ImageUploader({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-3">
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-brand-primary/40 bg-brand-tint px-4 py-2 text-xs font-semibold text-brand-dark transition-colors hover:bg-brand-light">
+        <label className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-brand-primary/40 bg-brand-tint px-4 py-2 text-xs font-semibold text-brand-dark transition-colors hover:bg-brand-light">
           {uploading ? (
-            <Loader2 className="h-4 w-4 animate-spin text-brand-primary" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-brand-primary" />
           ) : (
-            <Upload className="h-4 w-4 text-brand-primary" />
+            <Upload className="h-4 w-4 shrink-0 text-brand-primary" />
           )}
           <span>{uploading ? `Uploading (${progress}%)` : label}</span>
           <input
@@ -133,9 +133,9 @@ export function ImageUploader({
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1 rounded-lg border border-surface-border px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-gray-50"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-surface-border px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-gray-50"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-3.5 w-3.5 shrink-0" />
             Remove
           </button>
         ) : null}
@@ -151,11 +151,17 @@ export function ImageUploader({
       ) : null}
 
       {value && !multiple ? (
-        <div className="relative h-36 w-52 overflow-hidden rounded-xl border border-surface-border bg-brand-tint">
+        <div
+          className={`relative h-36 w-52 max-w-full overflow-hidden rounded-xl border border-surface-border ${
+            folder === "branding" ? "bg-white p-2" : "bg-brand-tint"
+          }`}
+        >
           <img
             src={value}
             alt="Uploaded preview"
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${
+              folder === "branding" ? "object-contain" : "object-cover"
+            }`}
           />
         </div>
       ) : null}

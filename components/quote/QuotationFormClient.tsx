@@ -114,46 +114,51 @@ export function QuotationFormClient({
       </p>
 
       {submittedQuote ? (
-        <div className="mt-6 rounded-xl border border-brand-primary/30 bg-brand-tint p-6">
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-brand-primary" />
-            <div className="space-y-2">
-              <h3 className="font-heading text-lg font-bold text-brand-dark">
-                Quotation Request Submitted
-              </h3>
-              <p className="text-sm text-ink-main">
-                Your inquiry for{" "}
-                <span className="font-semibold">{submittedQuote.productName}</span>{" "}
-                has been recorded.
-              </p>
-              <p className="text-sm text-ink-main">
-                Reference ID:{" "}
-                <span className="rounded bg-white px-2 py-0.5 font-mono font-bold text-brand-dark border border-brand-light">
-                  {submittedQuote.referenceId}
-                </span>
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href={buildWhatsAppUrl(
-                    whatsappInternational,
-                    submittedQuote.productName
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white hover:bg-brand-secondary"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Follow Up on WhatsApp
-                </a>
-                <a
-                  href={buildTelHref(primaryPhone)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-brand-dark/20 bg-white px-4 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-tint"
-                >
-                  <Phone className="h-4 w-4 text-brand-primary" />
-                  Call {primaryPhone}
-                </a>
-              </div>
-            </div>
+        <div className="mt-6 rounded-2xl border border-brand-primary/30 bg-brand-tint px-6 py-10 text-center sm:px-10">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-light text-brand-primary shadow-sm">
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          <h3 className="mt-4 font-heading text-2xl font-extrabold text-brand-dark">
+            Thank You!
+          </h3>
+          <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-ink-secondary">
+            Your quotation request for{" "}
+            <span className="font-semibold text-brand-dark">
+              {submittedQuote.productName}
+            </span>{" "}
+            has been received (Ref:{" "}
+            <span className="rounded border border-brand-light bg-white px-2 py-0.5 font-mono font-bold text-brand-dark">
+              {submittedQuote.referenceId}
+            </span>
+            ).
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={buildWhatsAppUrl(
+                whatsappInternational,
+                submittedQuote.productName
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-secondary"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              Follow Up on WhatsApp
+            </a>
+            <a
+              href={buildTelHref(primaryPhone)}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-brand-dark/20 bg-white px-4 py-2.5 text-xs font-semibold text-brand-dark hover:bg-brand-light"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-brand-primary" />
+              Call {primaryPhone}
+            </a>
+            <button
+              type="button"
+              onClick={() => setSubmittedQuote(null)}
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-brand-primary/40 bg-white px-4 py-2.5 text-xs font-semibold text-brand-dark shadow-sm hover:bg-brand-light"
+            >
+              Send Another Request
+            </button>
           </div>
         </div>
       ) : null}

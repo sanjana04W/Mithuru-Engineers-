@@ -177,9 +177,9 @@ export default async function ProductDetailPage({
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={`/quote?product=${encodeURIComponent(product.id)}`}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-secondary sm:flex-none"
+                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-secondary sm:flex-none sm:px-6 sm:py-3.5"
                 >
-                  <FileText className="h-4 w-4" />
+                  <FileText className="h-4 w-4 shrink-0" />
                   Request a Quotation
                 </Link>
 
@@ -187,17 +187,17 @@ export default async function ProductDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-primary bg-brand-tint px-6 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-light sm:flex-none"
+                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-brand-primary bg-brand-tint px-5 py-3 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-light sm:flex-none sm:px-6 sm:py-3.5"
                 >
-                  <MessageCircle className="h-4 w-4 text-brand-primary" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-brand-primary" />
                   WhatsApp Inquiry
                 </a>
 
                 <a
                   href={buildTelHref(primaryPhone)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-white px-5 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-tint"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-surface-border bg-white px-5 py-3 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-tint sm:py-3.5"
                 >
-                  <Phone className="h-4 w-4 text-brand-primary" />
+                  <Phone className="h-4 w-4 shrink-0 text-brand-primary" />
                   Call {primaryPhone}
                 </a>
               </div>
@@ -213,7 +213,7 @@ export default async function ProductDetailPage({
             <h2 className="font-heading text-2xl font-extrabold text-brand-dark">
               Related Machinery
             </h2>
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-3">
               {related.map((item) => (
                 <ProductCard
                   key={item.id}

@@ -220,9 +220,9 @@ export function AdminProductsClient() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-secondary"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-secondary"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4 shrink-0" />
           Add Product
         </button>
       </div>
@@ -253,11 +253,92 @@ export function AdminProductsClient() {
         </select>
       </div>
 
-      {/* Products Table / List */}
+      {/* Products Mobile 2-Column Grid + Desktop Table */}
       {loading ? (
         <div className="h-64 animate-pulse rounded-2xl border border-surface-border bg-white" />
       ) : filtered.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card">
+        <>
+          <div className="grid grid-cols-2 gap-3 md:hidden">
+            {filtered.map((product) => (
+              <div
+                key={product.id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
+              >
+                <div className="relative aspect-[4/3] bg-brand-tint">
+                  <img
+                    src={product.mainImage}
+                    alt={product.name}
+                    className="h-full w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleQuickPatch(product, {
+                        status:
+                          product.status === "Active" ? "Inactive" : "Active",
+                      })
+                    }
+                    className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      product.status === "Active"
+                        ? "bg-brand-light text-brand-dark"
+                        : "bg-gray-200 text-gray-700"
+                    }`}
+                  >
+                    {product.status}
+                  </button>
+                </div>
+                <div className="flex flex-1 flex-col p-2.5">
+                  <span className="truncate text-[10px] font-bold uppercase tracking-wider text-brand-primary">
+                    {product.category}
+                  </span>
+                  <h2 className="mt-0.5 line-clamp-2 font-heading text-xs font-bold leading-snug text-brand-dark">
+                    {product.name}
+                  </h2>
+                  <div className="mt-2.5 flex items-center justify-between border-t border-surface-border pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleQuickPatch(product, {
+                          featured: !product.featured,
+                        })
+                      }
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        product.featured
+                          ? "bg-amber-100 text-amber-900"
+                          : "bg-gray-100 text-gray-500"
+                      }`}
+                    >
+                      <Star
+                        className={`h-3 w-3 ${
+                          product.featured ? "fill-amber-500 text-amber-500" : ""
+                        }`}
+                      />
+                    </button>
+                    <div className="flex gap-1">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(product)}
+                        className="rounded-lg border border-surface-border p-1.5 text-brand-dark hover:bg-brand-tint"
+                        title="Edit product"
+                      >
+                        <Edit2 className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(product)}
+                        className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                        title="Delete product"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card md:block">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-surface-border bg-brand-tint text-xs font-bold uppercase tracking-wider text-brand-dark">
@@ -357,7 +438,8 @@ export function AdminProductsClient() {
               </tbody>
             </table>
           </div>
-        </div>
+          </div>
+        </>
       ) : (
         <div className="rounded-2xl border border-dashed border-brand-primary/40 bg-white p-12 text-center">
           <Package className="mx-auto h-10 w-10 text-brand-primary" />
