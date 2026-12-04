@@ -16,6 +16,7 @@ const VALID_FOLDERS = new Set<StorageFolder>([
   "services",
   "gallery",
   "branding",
+  "journey",
 ]);
 
 export async function POST(request: Request) {

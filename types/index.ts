@@ -10,6 +10,16 @@ export type ProductCategory =
 
 export type ServiceStatus = "Active" | "Inactive";
 
+export type JourneyStatus = "Active" | "Inactive";
+
+export type JourneyVisualType =
+  | "machinery"
+  | "installation"
+  | "export-first"
+  | "export-second"
+  | "digital"
+  | "anniversary";
+
 export type GalleryCategory =
   | "Machinery"
   | "Manufacturing"
@@ -72,6 +82,23 @@ export interface ServiceItem {
   highlights: string[];
   status: ServiceStatus;
   displayOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface JourneyMilestone {
+  id: string;
+  year: string;
+  milestoneLabel: string;
+  title: string;
+  description: string;
+  location?: string;
+  image: string;
+  imagePath?: string;
+  visualType?: JourneyVisualType;
+  status: JourneyStatus;
+  displayOrder: number;
+  isUpcoming: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -183,14 +210,48 @@ export interface WebsiteSettings {
     heroBadge: string;
     heroTitle: string;
     heroSubtitle: string;
+    storyBadge: string;
+    storyHeading: string;
+    storyContent: string;
+    storyHighlights: string[];
+    storyImages: string[];
     introHeading: string;
     introduction: string;
     description: string;
+    valuesBadge: string;
+    valuesHeading: string;
+    coreValues: Array<{ number: string; title: string; description: string }>;
+    historyBadge: string;
+    historyHeading: string;
+    historyDescription: string;
+    historyTimeline: Array<{
+      year: string;
+      shortNode: string;
+      title: string;
+      description: string;
+    }>;
+    teamBadge: string;
+    teamHeading: string;
+    teamSubheading: string;
+    teamMembers: Array<{
+      name: string;
+      role: string;
+      experience: string;
+      bio: string;
+      imageUrl: string;
+    }>;
+    capabilitiesBadge: string;
     capabilitiesHeading: string;
     manufacturingCapabilities: string[];
     coirIndustrySolutions: string;
     engineeringHeading: string;
     engineeringServicesOverview: string;
+    whyChooseBadge: string;
+    whyChooseHeading: string;
+    whyChoosePoints: string[];
+    whyChooseImage: string;
+    visitBadge: string;
+    visitHeading: string;
     missionHeading: string;
     mission: string;
     visionHeading: string;
@@ -202,11 +263,22 @@ export interface WebsiteSettings {
   servicesPage: {
     heroBadge: string;
     heroTitle: string;
+    heroSupportingHeading: string;
     heroSubtitle: string;
     heroImage: string;
     coreBadge: string;
     coreHeading: string;
     coreSubheading: string;
+    repairBadge: string;
+    repairHeading: string;
+    repairDescription: string;
+    repairHighlights: string[];
+    repairImages: string[];
+    hydraulicBadge: string;
+    hydraulicHeading: string;
+    hydraulicDescription: string;
+    hydraulicItems: string[];
+    hydraulicImages: string[];
     capabilitiesBadge: string;
     capabilitiesHeading: string;
     capabilitiesSubheading: string;
@@ -223,6 +295,8 @@ export interface WebsiteSettings {
     processHeading: string;
     processSubheading: string;
     processSteps: Array<{ step: string; title: string; description: string }>;
+    inquiryHeading: string;
+    inquiryDescription: string;
     ctaHeading: string;
     ctaDescription: string;
   };

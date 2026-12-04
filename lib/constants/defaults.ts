@@ -139,12 +139,105 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
     heroTitle: "About Mithuru Engineers",
     heroSubtitle:
       "Industrial Machinery Manufacturing & Hydraulic Engineering Services in Narammala, Sri Lanka.",
-    introHeading: "Specialized Engineering for the Coir Dust & Fibre Sector",
+    storyBadge: "OUR STORY",
+    storyHeading: "Built on Experience. Driven by Engineering Excellence.",
+    storyContent:
+      "Mithuru Engineers was established in 2017 with a vision to provide reliable machinery manufacturing and engineering solutions for the coir dust and fibre industry.\n\nWhat started as a passion for engineering and machinery development has grown into a business focused on manufacturing specialized industrial machines and providing practical engineering solutions.\n\nWith decades of combined industry experience, our team brings engineering knowledge, technical skills, and dedication to every project.\n\nFrom coir dust processing machinery to hydraulic pressing systems and specialized manufacturing equipment, we aim to support businesses with dependable machinery solutions.",
+    storyHighlights: [
+      "Established in 2017",
+      "Experienced engineering team",
+      "Specialized coir dust and fibre machinery",
+      "Industrial machinery manufacturing",
+      "Hydraulic engineering and repair services",
+    ],
+    storyImages: [
+      "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
+      "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
+      "/images/Gallery/471161144_608070201665538_5727813952400734633_n.jpg",
+      "/images/Gallery/471171778_608070218332203_5958900066811775812_n.jpg",
+    ],
+    introHeading: "Who We Are",
     introduction:
-      "Mithuru Engineers manufactures various types of industrial machines for the coir dust and fibre industry. Located at Katupotha Road, Kadahapola, Narammala, Sri Lanka, our workshop serves businesses across the coir processing sector with practical engineering solutions.",
+      "Mithuru Engineers is an industrial machinery manufacturing company based in Sri Lanka. We specialize in manufacturing machinery for the coir dust and fibre industry, including grow bag machines, 5kg bale machines, coir dust brick machines, coir dust cube machines, cube drilling machines, and hydraulic pressing machines.",
     description:
-      "The company provides machinery solutions for grow bags, 5kg bales, coir dust bricks, coir dust cubes, cube drilling, hydraulic pressing, machinery repairs, and all kinds of hydraulic engineering works.",
-    capabilitiesHeading: "Manufacturing Capabilities",
+      "Our engineering team combines practical industry experience with technical knowledge to develop machinery solutions for different production requirements. We also provide machinery repair and hydraulic engineering services.",
+    valuesBadge: "OUR VALUES",
+    valuesHeading: "The Values Behind Our Engineering",
+    coreValues: [
+      {
+        number: "01",
+        title: "Engineering Excellence",
+        description:
+          "We focus on practical engineering solutions and machinery designed to meet industrial requirements.",
+      },
+      {
+        number: "02",
+        title: "Experience & Knowledge",
+        description:
+          "Our experienced team brings valuable industry knowledge and technical expertise to machinery manufacturing.",
+      },
+      {
+        number: "03",
+        title: "Quality & Reliability",
+        description:
+          "We aim to deliver dependable machinery and engineering solutions with attention to manufacturing and functionality.",
+      },
+      {
+        number: "04",
+        title: "Customer Commitment",
+        description:
+          "We value our customers and aim to understand their machinery requirements and provide suitable solutions.",
+      },
+    ],
+    historyBadge: "Our Journey",
+    historyHeading: "How We Grew",
+    historyDescription:
+      "Every milestone represents our dedication, engineering experience, and passion for building machinery solutions for the coir dust and fibre industry. From our first machine in 2017 to international exports and our digital presence, our journey continues to grow.",
+    historyTimeline: [
+      {
+        year: "2017 – The Beginning",
+        shortNode: "2017",
+        title: "2017 – The Beginning",
+        description:
+          "Mithuru Engineers was established with a vision to manufacture machinery and provide engineering solutions for the coir dust and fibre industry.",
+      },
+      {
+        year: "Today – Growing Through Experience",
+        shortNode: "Today",
+        title: "Today – Growing Through Experience",
+        description:
+          "With an experienced engineering team and a range of machinery manufacturing capabilities, Mithuru Engineers continues to serve industrial machinery requirements.",
+      },
+    ],
+    teamBadge: "THE PEOPLE BEHIND THE ENGINEERING",
+    teamHeading: "Meet Our Experienced Engineering Team",
+    teamSubheading:
+      "Behind every engineering solution is a team of experienced professionals. Meet the people who bring technical knowledge, practical experience, and dedication to Mithuru Engineers.",
+    teamMembers: [
+      {
+        name: "Chinthana",
+        role: "Founder & Owner",
+        experience: "30 Years of Experience",
+        bio: "Oversees operations involving hydrochloric acid and contributes to the company's operational management.",
+        imageUrl: "",
+      },
+      {
+        name: "Indika",
+        role: "Founder & Owner",
+        experience: "25 Years of Experience",
+        bio: "Supervises the design of machine frameworks and oversees the structural aspects of machinery development.",
+        imageUrl: "",
+      },
+      {
+        name: "Thushara",
+        role: "Lead Electrical Circuits",
+        experience: "15 Years of Experience",
+        bio: "Handles all tasks related to machine electrical circuits and electrical systems.",
+        imageUrl: "",
+      },
+    ],
+    capabilitiesBadge: "OUR ENGINEERING CAPABILITIES",
+    capabilitiesHeading: "Engineering Solutions for the Coir Industry",
     manufacturingCapabilities: [
       "Grow Bag Manufacturing Machines",
       "5kg Bale Manufacturing Machines",
@@ -158,132 +251,180 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
     engineeringHeading: "Hydraulic & Repair Engineering Services",
     engineeringServicesOverview:
       "Beyond new machinery fabrication, Mithuru Engineers supports factories with industrial machinery repair, preventive maintenance, and comprehensive hydraulic engineering services.",
+    whyChooseBadge: "WHY CHOOSE MITHURU ENGINEERS?",
+    whyChooseHeading: "Experience That Makes a Difference",
+    whyChoosePoints: [
+      "Established engineering business since 2017.",
+      "Team with decades of combined experience.",
+      "Specialized coir dust and fibre machinery.",
+      "Machinery manufacturing capabilities.",
+      "Hydraulic works and machinery repair.",
+      "Direct communication with the engineering team.",
+    ],
+    whyChooseImage:
+      "/images/machinery/1.%20Grow%20Bag%20Manufacturing%20Machine.webp",
+    visitBadge: "GET IN TOUCH",
+    visitHeading: "Let's Build Better Engineering Solutions Together",
     missionHeading: "Our Mission",
     mission:
       "To provide reliable machinery and engineering solutions that support the coir dust and fibre industry.",
     visionHeading: "Our Vision",
     vision:
       "To be a trusted engineering and machinery manufacturing partner for businesses in the coir dust and fibre industry.",
-    workshopImage: "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
-    ctaHeading: "Discuss Your Machinery Requirements With Us",
+    workshopImage:
+      "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
+    ctaHeading: "Looking for Reliable Engineering Solutions?",
     ctaDescription:
-      "Speak directly with our engineering team for specifications, custom builds, or repairs.",
+      "Discover our machinery and engineering services. Contact Mithuru Engineers today to discuss your industrial machinery requirements.",
   },
   servicesPage: {
-    heroBadge: "Industrial Engineering & Hydraulics",
-    heroTitle: "Our Engineering Services",
+    heroBadge: "WHAT WE DO",
+    heroTitle: "Complete Engineering & Machinery Solutions",
+    heroSupportingHeading:
+      "Your Trusted Partner in Coir Dust & Fibre Industry Machinery Manufacturing.",
     heroSubtitle:
-      "Mithuru Engineers delivers reliable industrial machinery manufacturing, coir dust and fibre processing equipment, hydraulic pressing solutions, machinery repairs, and complete hydraulic engineering works in Sri Lanka.",
+      "Mithuru Engineers manufactures all kinds of machines for the coir dust and fibre industry. We specialize in manufacturing machinery for grow bags, 5kg bales, bricks, coir dust cubes, drilling machines, and pressing machines. We also provide machinery repair and all kinds of hydraulic works.",
     heroImage: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
-    coreBadge: "What We Do",
-    coreHeading: "Core Engineering Services",
+    coreBadge: "WHAT WE OFFER",
+    coreHeading: "Our Engineering Services",
     coreSubheading:
-      "Practical manufacturing, hydraulic engineering, and maintenance services tailored for industrial operations.",
-    capabilitiesBadge: "In-House Production",
-    capabilitiesHeading: "Machinery Manufacturing Capabilities",
+      "From specialized machinery manufacturing to industrial repairs and hydraulic engineering, Mithuru Engineers provides solutions for the coir dust and fibre industry.",
+    repairBadge: "REPAIR & MAINTENANCE",
+    repairHeading: "Industrial Machinery Repair",
+    repairDescription:
+      "Mithuru Engineers provides machinery repair services to support industrial equipment and machinery requirements. We help customers address machinery-related issues and restore equipment functionality.",
+    repairHighlights: [
+      "Industrial machinery repair",
+      "Machinery troubleshooting",
+      "Mechanical repair work",
+      "Machinery maintenance support",
+    ],
+    repairImages: [
+      "/images/Gallery/471161144_608070201665538_5727813952400734633_n.jpg",
+      "/images/Gallery/471171778_608070218332203_5958900066811775812_n.jpg",
+    ],
+    hydraulicBadge: "HYDRAULIC SOLUTIONS",
+    hydraulicHeading: "All Kinds of Hydraulic Works",
+    hydraulicDescription:
+      "Mithuru Engineers undertakes all kinds of hydraulic works for industrial machinery and equipment. We provide hydraulic engineering support based on customer requirements.",
+    hydraulicItems: [
+      "Hydraulic machinery works",
+      "Hydraulic pressing systems",
+      "Hydraulic equipment repair",
+      "Hydraulic-related engineering work",
+    ],
+    hydraulicImages: [
+      "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
+      "/images/Gallery/471230255_608070198332205_2279209246374524941_n.jpg",
+    ],
+    capabilitiesBadge: "OUR MACHINERY MANUFACTURING CAPABILITIES",
+    capabilitiesHeading: "Machinery Designed for the Coir Dust & Fibre Industry",
     capabilitiesSubheading:
-      "We design, fabricate, and assemble specialized industrial machinery for every stage of coir dust compression and hydraulic pressing.",
+      "We manufacture various types of machinery to support the production requirements of the coir dust and fibre industry.",
     capabilities: [
       {
         title: "Grow Bag Manufacturing Machines",
         category: "Grow Bag Machines",
         image: "/images/machinery/1.%20Grow%20Bag%20Manufacturing%20Machine.webp",
         description:
-          "Hydraulic compression presses engineered for producing uniform compressed coir dust grow bag slabs.",
+          "Machinery engineered for producing compressed coir dust grow bags.",
       },
       {
         title: "5kg Bale Manufacturing Machines",
         category: "5kg Bale Machines",
         image: "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
         description:
-          "Heavy-duty baling presses built for compressing coir dust into consistent 5kg export-grade bales.",
+          "Hydraulic baling presses built for compressing 5kg coir dust bales.",
       },
       {
         title: "Coir Dust Brick Manufacturing Machines",
         category: "Coir Dust Brick Machines",
         image: "/images/machinery/3.%20Coir%20Dust%20Brick%20Manufacturing%20Machine.webp",
         description:
-          "Precision hydraulic briquette presses designed for forming compact, uniform coir dust bricks.",
+          "Specialized machinery for producing compressed coir dust bricks.",
       },
       {
         title: "Coir Dust Cube Manufacturing Machines",
         category: "Coir Dust Cube Machines",
         image: "/images/machinery/4.%20Coir%20Dust%20Cube%20Manufacturing%20Machine.webp",
         description:
-          "Compression machinery tailored for forming uniform coir dust cubes for horticulture and nurseries.",
+          "Compression machinery built for uniform coir dust cube production.",
       },
       {
         title: "Cube Drilling Machines",
         category: "Cube Drilling Machines",
         image: "/images/machinery/6.%20Cube%20Drilling%20Machine.webp",
         description:
-          "Dedicated drilling units built for clean, consistent planting-hole drilling in compressed coir cubes.",
+          "Dedicated drilling equipment for coir dust cube production workflows.",
       },
       {
-        title: "Hydraulic Pressing Machines",
+        title: "Industrial Pressing Machines",
         category: "Hydraulic Pressing Machines",
         image: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
         description:
-          "Versatile H-frame and custom hydraulic presses powered by reliable industrial hydraulic units.",
+          "Pressing machines built for industrial and coir fibre workloads.",
       },
     ],
-    whyChooseBadge: "Engineering Trust",
-    whyChooseHeading: "Why Choose Mithuru Engineers",
+    whyChooseBadge: "WHY CHOOSE MITHURU ENGINEERS?",
+    whyChooseHeading: "Engineering Experience You Can Trust",
     whyChoosePoints: [
+      {
+        title: "Machinery Manufacturing",
+        description:
+          "We manufacture different types of machinery for coir dust and fibre industry requirements.",
+      },
       {
         title: "Industry-Focused Solutions",
         description:
-          "Machinery and engineering work purpose-built for Sri Lanka's coir dust and fibre manufacturing plants.",
+          "Our machinery range supports different coir dust production processes.",
       },
       {
-        title: "Manufacturing Capabilities",
+        title: "Machinery Repair",
         description:
-          "In-house structural steel fabrication, machining, welding, and complete hydraulic system assembly.",
+          "We provide machinery repair services to help customers maintain their industrial equipment.",
       },
       {
-        title: "Engineering Support",
+        title: "Hydraulic Works",
         description:
-          "Practical troubleshooting, mechanical repairs, cylinder overhauls, and hydraulic maintenance support.",
-      },
-      {
-        title: "Direct Communication",
-        description:
-          "Speak directly with Indika and Chinthana from technical consultation through build and commissioning.",
+          "We undertake hydraulic engineering works for different industrial machinery requirements.",
       },
     ],
-    processBadge: "Simple Process",
-    processHeading: "How to Get Our Services",
+    processBadge: "OUR SERVICE PROCESS",
+    processHeading: "How We Work With You",
     processSubheading:
-      "Four straightforward steps from your first call or inquiry to receiving a tailored engineering solution.",
+      "A clear, direct process from initial inquiry through machinery manufacturing and ongoing engineering support.",
     processSteps: [
       {
         step: "01",
-        title: "Contact Our Team",
+        title: "Discuss Your Requirements",
         description:
-          "Reach us by phone, WhatsApp, or our online contact form to share your inquiry.",
+          "Contact our team and explain your machinery or engineering requirements.",
       },
       {
         step: "02",
-        title: "Discuss Your Requirements",
+        title: "Understand the Requirements",
         description:
-          "Tell us about your production process, machine type, or repair and hydraulic needs.",
+          "Discuss the relevant machinery, repair, or hydraulic work needed.",
       },
       {
         step: "03",
-        title: "Discuss the Suitable Solution",
+        title: "Manufacturing or Engineering Work",
         description:
-          "Review practical machinery configurations, hydraulic layouts, or repair options with our engineers.",
+          "Proceed with the agreed machinery manufacturing or engineering service.",
       },
       {
         step: "04",
-        title: "Request a Quotation",
+        title: "Customer Support",
         description:
-          "Receive a clear quotation tailored to your machine specifications and factory timeline.",
+          "Contact our team regarding your machinery and service requirements.",
       },
     ],
-    ctaHeading: "Need Machinery Manufacturing or Hydraulic Repair?",
+    inquiryHeading: "Need a Machinery or Engineering Solution?",
+    inquiryDescription:
+      "Tell us about your machinery requirements. Our team is ready to discuss manufacturing, repair, and hydraulic engineering services.",
+    ctaHeading: "Let's Build Better Engineering Solutions Together",
     ctaDescription:
-      "Speak directly with our Narammala workshop team today to discuss your requirements or schedule a machinery consultation.",
+      "Contact Mithuru Engineers for coir dust and fibre industry machinery manufacturing, machinery repair, and hydraulic engineering services.",
   },
   productsPage: {
     heroBadge: "Machinery Catalog",

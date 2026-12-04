@@ -74,6 +74,30 @@ export const gallerySchema = z.object({
   displayOrder: z.coerce.number().int().min(0).max(999).default(0),
 });
 
+export const journeySchema = z.object({
+  year: z.string().trim().min(2, "Year is required").max(40),
+  milestoneLabel: z.string().trim().max(120).optional().default(""),
+  title: z.string().trim().min(2, "Title is required").max(160),
+  description: z.string().trim().min(10, "Description must be at least 10 characters").max(3000),
+  location: z.string().trim().max(120).optional().default(""),
+  image: z.string().trim().default(""),
+  imagePath: z.string().trim().optional().default(""),
+  visualType: z
+    .enum([
+      "machinery",
+      "installation",
+      "export-first",
+      "export-second",
+      "digital",
+      "anniversary",
+    ])
+    .optional()
+    .default("machinery"),
+  status: z.enum(["Active", "Inactive"]).default("Active"),
+  displayOrder: z.coerce.number().int().min(0).max(999).default(0),
+  isUpcoming: z.boolean().default(false),
+});
+
 export const publicInquirySchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required").max(100),
   phone: z
@@ -178,14 +202,58 @@ export const websiteSettingsSchema = z.object({
     heroBadge: z.string().trim().min(2).max(120),
     heroTitle: z.string().trim().min(2).max(120),
     heroSubtitle: z.string().trim().min(4).max(300),
+    storyBadge: z.string().trim().min(2).max(120),
+    storyHeading: z.string().trim().min(2).max(180),
+    storyContent: z.string().trim().min(10).max(4000),
+    storyHighlights: z.array(z.string().trim().min(2).max(200)),
+    storyImages: z.array(z.string().trim().min(1)),
     introHeading: z.string().trim().min(2).max(180),
     introduction: z.string().trim().min(10).max(2000),
     description: z.string().trim().min(10).max(2000),
-    capabilitiesHeading: z.string().trim().min(2).max(160),
+    valuesBadge: z.string().trim().min(2).max(120),
+    valuesHeading: z.string().trim().min(2).max(180),
+    coreValues: z.array(
+      z.object({
+        number: z.string().trim().min(1).max(20),
+        title: z.string().trim().min(2).max(120),
+        description: z.string().trim().min(5).max(400),
+      })
+    ),
+    historyBadge: z.string().trim().min(2).max(120),
+    historyHeading: z.string().trim().min(2).max(180),
+    historyDescription: z.string().trim().max(800).optional().default(""),
+    historyTimeline: z.array(
+      z.object({
+        year: z.string().trim().min(2).max(120),
+        shortNode: z.string().trim().min(1).max(20),
+        title: z.string().trim().min(2).max(140),
+        description: z.string().trim().min(5).max(600),
+      })
+    ),
+    teamBadge: z.string().trim().min(2).max(120),
+    teamHeading: z.string().trim().min(2).max(180),
+    teamSubheading: z.string().trim().min(5).max(500),
+    teamMembers: z.array(
+      z.object({
+        name: z.string().trim().min(1).max(120),
+        role: z.string().trim().min(2).max(120),
+        experience: z.string().trim().min(2).max(120),
+        bio: z.string().trim().min(5).max(600),
+        imageUrl: z.string().trim().default(""),
+      })
+    ),
+    capabilitiesBadge: z.string().trim().min(2).max(120),
+    capabilitiesHeading: z.string().trim().min(2).max(180),
     manufacturingCapabilities: z.array(z.string().trim().min(2).max(200)),
     coirIndustrySolutions: z.string().trim().min(10).max(2000),
     engineeringHeading: z.string().trim().min(2).max(160),
     engineeringServicesOverview: z.string().trim().min(10).max(2000),
+    whyChooseBadge: z.string().trim().min(2).max(120),
+    whyChooseHeading: z.string().trim().min(2).max(180),
+    whyChoosePoints: z.array(z.string().trim().min(2).max(240)),
+    whyChooseImage: z.string().trim().default(""),
+    visitBadge: z.string().trim().min(2).max(120),
+    visitHeading: z.string().trim().min(2).max(180),
     missionHeading: z.string().trim().min(2).max(120),
     mission: z.string().trim().min(10).max(600),
     visionHeading: z.string().trim().min(2).max(120),
@@ -197,11 +265,22 @@ export const websiteSettingsSchema = z.object({
   servicesPage: z.object({
     heroBadge: z.string().trim().min(2).max(120),
     heroTitle: z.string().trim().min(2).max(120),
+    heroSupportingHeading: z.string().trim().min(2).max(240),
     heroSubtitle: z.string().trim().min(4).max(600),
     heroImage: z.string().trim().default(""),
     coreBadge: z.string().trim().min(2).max(120),
     coreHeading: z.string().trim().min(2).max(160),
     coreSubheading: z.string().trim().min(4).max(400),
+    repairBadge: z.string().trim().min(2).max(120),
+    repairHeading: z.string().trim().min(2).max(160),
+    repairDescription: z.string().trim().min(5).max(800),
+    repairHighlights: z.array(z.string().trim().min(2).max(200)),
+    repairImages: z.array(z.string().trim().min(1)),
+    hydraulicBadge: z.string().trim().min(2).max(120),
+    hydraulicHeading: z.string().trim().min(2).max(160),
+    hydraulicDescription: z.string().trim().min(5).max(800),
+    hydraulicItems: z.array(z.string().trim().min(2).max(200)),
+    hydraulicImages: z.array(z.string().trim().min(1)),
     capabilitiesBadge: z.string().trim().min(2).max(120),
     capabilitiesHeading: z.string().trim().min(2).max(160),
     capabilitiesSubheading: z.string().trim().min(4).max(400),
@@ -231,6 +310,8 @@ export const websiteSettingsSchema = z.object({
         description: z.string().trim().min(5).max(400),
       })
     ),
+    inquiryHeading: z.string().trim().min(2).max(160),
+    inquiryDescription: z.string().trim().min(5).max(500),
     ctaHeading: z.string().trim().min(2).max(160),
     ctaDescription: z.string().trim().min(5).max(500),
   }),

@@ -5,7 +5,7 @@ import { Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 
 interface ImageUploaderProps {
-  folder: "products" | "services" | "gallery" | "branding";
+  folder: "products" | "services" | "gallery" | "branding" | "journey";
   label?: string;
   value?: string;
   onUploaded: (result: { url: string; storagePath: string }) => void;

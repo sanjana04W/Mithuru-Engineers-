@@ -3,7 +3,12 @@ import fs from "fs/promises";
 import path from "path";
 import { getAdminStorage, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 
-export type StorageFolder = "products" | "services" | "gallery" | "branding";
+export type StorageFolder =
+  | "products"
+  | "services"
+  | "gallery"
+  | "branding"
+  | "journey";
 
 const ALLOWED_MIME_TYPES = new Set([
   "image/jpeg",

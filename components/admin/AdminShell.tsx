@@ -7,6 +7,7 @@ import { signOut } from "firebase/auth";
 import {
   ChevronLeft,
   ChevronRight,
+  Clock,
   ExternalLink,
   FileSpreadsheet,
   FileText,
@@ -30,6 +31,7 @@ const ADMIN_NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/services", label: "Services", icon: Wrench },
+  { href: "/admin/journey", label: "Our Journey", icon: Clock },
   { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
   { href: "/admin/quotations", label: "Quotations", icon: FileSpreadsheet },

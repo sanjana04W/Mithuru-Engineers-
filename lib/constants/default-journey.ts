@@ -1,0 +1,103 @@
+import type { JourneyMilestone } from "@/types";
+
+const BASE_TIMESTAMP = "2026-12-04T00:00:00.000Z";
+
+export const DEFAULT_JOURNEY_MILESTONES: JourneyMilestone[] = [
+  {
+    id: "journey-2017-first-machine",
+    year: "2017",
+    milestoneLabel: "2017 – Our First Machine",
+    title: "The Beginning of Our Engineering Journey",
+    description:
+      "In 2017, Mithuru Engineers reached an important milestone with the completion of its first machine for Jayalath Fiber Mill, Kobeigane. This marked the beginning of our journey in machinery manufacturing.",
+    location: "Jayalath Fiber Mill, Kobeigane",
+    image: "/images/machinery/1.%20Grow%20Bag%20Manufacturing%20Machine.webp",
+    visualType: "machinery",
+    status: "Active",
+    displayOrder: 1,
+    isUpcoming: false,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+  {
+    id: "journey-2021-kiyo-lanka",
+    year: "2021",
+    milestoneLabel: "2021 – First Installation for Kiyo Lanka",
+    title: "A New Engineering Milestone",
+    description:
+      "In 2021, we started the installation of the first machine for the new Kiyo Lanka company, under the guidance of Mr. Lal Adasuriya. This milestone marked another important step in our engineering journey.",
+    location: "Kiyo Lanka • Under Guidance of Mr. Lal Adasuriya",
+    image:
+      "/images/Gallery/471161144_608070201665538_5727813952400734633_n.jpg",
+    visualType: "installation",
+    status: "Active",
+    displayOrder: 2,
+    isUpcoming: false,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+  {
+    id: "journey-2024-indonesia-export-1",
+    year: "2024",
+    milestoneLabel: "2024 – First International Machine Export",
+    title: "Taking Our Engineering Beyond Borders",
+    description:
+      "In 2024, we successfully exported one of our machines, a 5kg Bale Manufacturing Machine, to Indonesia. Reaching this international milestone brought great joy and pride to Mithuru Engineers.",
+    location: "Indonesia",
+    image: "/images/machinery/2.%205kg%20Bale%20Manufacturing%20Machine.webp",
+    visualType: "export-first",
+    status: "Active",
+    displayOrder: 3,
+    isUpcoming: false,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+  {
+    id: "journey-2025-indonesia-export-2",
+    year: "2025",
+    milestoneLabel: "2025 – Second International Machine Export",
+    title: "Growing Our International Presence",
+    description:
+      "In 2025, Mithuru Engineers successfully exported its second 5kg machine to Indonesia. This achievement represents another proud milestone in our journey of machinery manufacturing and international expansion.",
+    location: "Indonesia",
+    image: "/images/machinery/5.%20Hydraulic%20Pressing%20Machine.webp",
+    visualType: "export-second",
+    status: "Active",
+    displayOrder: 4,
+    isUpcoming: false,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+  {
+    id: "journey-2026-digital-presence",
+    year: "2026",
+    milestoneLabel: "2026 – Our Digital Journey Begins",
+    title: "Launching Our Digital Presence",
+    description:
+      "In 2026, Mithuru Engineers introduced its official company website, creating a digital platform to showcase our machinery, engineering services, and manufacturing capabilities to customers.",
+    location: "Official Digital Platform",
+    image: "/images/logo/mithuru-logo.jpg",
+    visualType: "digital",
+    status: "Active",
+    displayOrder: 5,
+    isUpcoming: false,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+  {
+    id: "journey-2027-10-year-anniversary",
+    year: "2027",
+    milestoneLabel: "Coming in 2027 • 10 Years Anniversary – 2027",
+    title: "A Decade of Engineering Excellence",
+    description:
+      "In 2027, Mithuru Engineers celebrates 10 years of engineering experience, dedication, and growth since its establishment in 2017. We are proud of how far we have come and excited about the opportunities ahead.",
+    location: "10 Years Anniversary – 2027",
+    image: "/images/machinery/3.%20Coir%20Dust%20Brick%20Manufacturing%20Machine.webp",
+    visualType: "anniversary",
+    status: "Active",
+    displayOrder: 6,
+    isUpcoming: true,
+    createdAt: BASE_TIMESTAMP,
+    updatedAt: BASE_TIMESTAMP,
+  },
+];

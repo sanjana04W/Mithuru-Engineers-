@@ -1,10 +1,12 @@
 import { getAdminDb, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 import { DEFAULT_WEBSITE_SETTINGS } from "@/lib/constants/defaults";
+import { DEFAULT_JOURNEY_MILESTONES } from "@/lib/constants/default-journey";
 import { DEFAULT_SERVICES } from "@/lib/constants/default-services";
 import { LOCAL_GALLERY_ITEMS } from "@/lib/constants/local-gallery";
 import type {
   GalleryItem,
   Inquiry,
+  JourneyMilestone,
   Product,
   Quotation,
   ServiceItem,
@@ -53,13 +55,30 @@ export function mergeWebsiteSettings(
     aboutPage: {
       ...base.aboutPage,
       ...(data.aboutPage ?? {}),
+      storyHighlights:
+        data.aboutPage?.storyHighlights ?? base.aboutPage.storyHighlights,
+      storyImages: data.aboutPage?.storyImages ?? base.aboutPage.storyImages,
+      coreValues: data.aboutPage?.coreValues ?? base.aboutPage.coreValues,
+      historyTimeline:
+        data.aboutPage?.historyTimeline ?? base.aboutPage.historyTimeline,
+      teamMembers: data.aboutPage?.teamMembers ?? base.aboutPage.teamMembers,
       manufacturingCapabilities:
         data.aboutPage?.manufacturingCapabilities ??
         base.aboutPage.manufacturingCapabilities,
+      whyChoosePoints:
+        data.aboutPage?.whyChoosePoints ?? base.aboutPage.whyChoosePoints,
     },
     servicesPage: {
       ...base.servicesPage,
       ...(data.servicesPage ?? {}),
+      repairHighlights:
+        data.servicesPage?.repairHighlights ?? base.servicesPage.repairHighlights,
+      repairImages:
+        data.servicesPage?.repairImages ?? base.servicesPage.repairImages,
+      hydraulicItems:
+        data.servicesPage?.hydraulicItems ?? base.servicesPage.hydraulicItems,
+      hydraulicImages:
+        data.servicesPage?.hydraulicImages ?? base.servicesPage.hydraulicImages,
       capabilities:
         data.servicesPage?.capabilities ?? base.servicesPage.capabilities,
       whyChoosePoints:
@@ -258,8 +277,43 @@ export async function getPublishedGallery(limit?: number): Promise<GalleryItem[]
   }
 }
 
+export async function getPublishedJourneyMilestones(): Promise<
+  JourneyMilestone[]
+> {
+  if (!isFirebaseAdminConfigured()) return DEFAULT_JOURNEY_MILESTONES;
+
+  try {
+    const db = getAdminDb();
+    if (!db) return DEFAULT_JOURNEY_MILESTONES;
+
+    const anyDoc = await db.collection("journey").limit(1).get();
+    if (anyDoc.empty) {
+      return DEFAULT_JOURNEY_MILESTONES;
+    }
+
+    const snapshot = await db
+      .collection("journey")
+      .where("status", "==", "Active")
+      .get();
+
+    const items = snapshot.docs.map((doc) =>
+      serializeDoc<JourneyMilestone>(doc.id, doc.data())
+    );
+    items.sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+    return items;
+  } catch {
+    return DEFAULT_JOURNEY_MILESTONES;
+  }
+}
+
 export async function getAllCollectionItems<T>(
-  collectionName: "products" | "services" | "gallery" | "inquiries" | "quotations"
+  collectionName:
+    | "products"
+    | "services"
+    | "gallery"
+    | "journey"
+    | "inquiries"
+    | "quotations"
 ): Promise<T[]> {
   const db = getAdminDb();
   if (!db) return [];
