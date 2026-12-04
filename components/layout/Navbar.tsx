@@ -107,6 +107,7 @@ export function Navbar({ settings, logoUrl }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={`relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                     active
                       ? "bg-brand-tint text-brand-primary"
@@ -149,10 +150,10 @@ export function Navbar({ settings, logoUrl }: NavbarProps) {
         </div>
       </header>
 
-      {/* Left-Side Mobile Navigation Drawer (matching Admin Panel sidebar) */}
+      {/* Right-Side Mobile Navigation Drawer */}
       {mobileOpen ? (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden"
+          className="fixed inset-0 z-50 flex justify-end lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation drawer"
@@ -161,7 +162,7 @@ export function Navbar({ settings, logoUrl }: NavbarProps) {
             className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative flex w-72 max-w-[85vw] flex-col bg-brand-dark text-white shadow-2xl">
+          <aside className="animate-slide-in-right relative flex w-72 max-w-[85vw] flex-col border-l border-white/10 bg-brand-dark text-white shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-4">
               <div onClick={() => setMobileOpen(false)}>
                 <CompanyLogo
@@ -196,6 +197,7 @@ export function Navbar({ settings, logoUrl }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={true}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       active

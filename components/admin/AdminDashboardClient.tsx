@@ -26,6 +26,10 @@ import {
   Wrench,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils/cn";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type { DashboardStats, Inquiry, Product, Quotation } from "@/types";
 
 interface DashboardResponse {
@@ -38,12 +42,15 @@ interface DashboardResponse {
 }
 
 export function AdminDashboardClient() {
-  const [data, setData] = useState<DashboardResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<DashboardResponse | null>(() =>
+    getCachedAdminData<DashboardResponse>("dashboard")
+  );
+  const [loading, setLoading] = useState(() => !getCachedAdminData("dashboard"));
   const [error, setError] = useState<string | null>(null);
 
   const loadDashboard = async () => {
-    setLoading(true);
+    const hasCached = Boolean(getCachedAdminData("dashboard"));
+    if (!hasCached) setLoading(true);
     setError(null);
     try {
       const res = await fetch("/api/admin/dashboard", { cache: "no-store" });
@@ -52,8 +59,11 @@ export function AdminDashboardClient() {
         throw new Error(json.error || "Failed to load dashboard data.");
       }
       setData(json);
+      setCachedAdminData("dashboard", json);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load dashboard.");
+      if (!hasCached) {
+        setError(err instanceof Error ? err.message : "Failed to load dashboard.");
+      }
     } finally {
       setLoading(false);
     }

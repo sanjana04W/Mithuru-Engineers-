@@ -6,6 +6,10 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { GALLERY_CATEGORIES } from "@/lib/constants/defaults";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type { GalleryCategory, GalleryItem, GalleryStatus } from "@/types";
 
 export function AdminGalleryClient() {

@@ -15,6 +15,10 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { INQUIRY_STATUSES } from "@/lib/constants/defaults";
 import { formatDateTime } from "@/lib/utils/cn";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import { buildTelHref, buildWhatsAppUrl } from "@/lib/utils/whatsapp";
 import type { Inquiry, InquiryStatus } from "@/types";
 

@@ -98,12 +98,12 @@ export function AboutValuesTimelineTeam({
                 className="group flex flex-col items-center rounded-2xl border border-surface-border bg-white p-7 text-center shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-soft"
               >
                 {/* Portrait or Editable Placeholder */}
-                <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-brand-light bg-brand-tint shadow-sm">
+                <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-brand-light bg-white ring-2 ring-brand-primary/20 shadow-sm">
                   {member.imageUrl ? (
                     <img
                       src={member.imageUrl}
                       alt={member.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                     />
                   ) : (
                     <div className="flex flex-col items-center justify-center text-brand-primary">

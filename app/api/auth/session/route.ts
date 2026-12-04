@@ -4,6 +4,7 @@ import { getAdminAuth, getAdminDb, isFirebaseAdminConfigured } from "@/lib/fireb
 import {
   ADMIN_SESSION_COOKIE_NAME,
   ADMIN_SESSION_MAX_AGE_SECONDS,
+  invalidateAdminAuthCache,
   verifyAdminRequest,
 } from "@/lib/auth/verify-admin";
 
@@ -96,6 +97,10 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const cookieStore = await cookies();
+  const existingCookie = cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value;
+  if (existingCookie) {
+    invalidateAdminAuthCache(undefined, existingCookie);
+  }
   cookieStore.delete(ADMIN_SESSION_COOKIE_NAME);
   return NextResponse.json({ authenticated: false });
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Bell,
   Check,
@@ -28,7 +28,6 @@ function formatShortTimestamp(iso: string): string {
 }
 
 export function AdminNotificationsBell() {
-  const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
@@ -50,12 +49,12 @@ export function AdminNotificationsBell() {
 
   useEffect(() => {
     void loadNotifications();
-  }, [loadNotifications, pathname]);
+  }, [loadNotifications]);
 
   useEffect(() => {
     const interval = setInterval(() => {
       void loadNotifications();
-    }, 15_000);
+    }, 30_000);
     const onFocus = () => {
       void loadNotifications();
     };

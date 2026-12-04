@@ -6,6 +6,11 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { slugify } from "@/lib/utils/cn";
+import {
+  getCachedAdminData,
+  invalidateAdminClientCache,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type { ServiceItem, ServiceStatus } from "@/types";
 
 interface ServiceFormState {
@@ -35,8 +40,12 @@ const EMPTY_SERVICE: ServiceFormState = {
 };
 
 export function AdminServicesClient() {
-  const [services, setServices] = useState<ServiceItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [services, setServices] = useState<ServiceItem[]>(
+    () => getCachedAdminData<ServiceItem[]>("services") ?? []
+  );
+  const [loading, setLoading] = useState(
+    () => !getCachedAdminData("services")
+  );
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ServiceFormState>(EMPTY_SERVICE);
@@ -44,13 +53,16 @@ export function AdminServicesClient() {
   const [deleteTarget, setDeleteTarget] = useState<ServiceItem | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const loadServices = async () => {
-    setLoading(true);
+  const loadServices = async (forceSpinner = false) => {
+    const hasCached = Boolean(getCachedAdminData("services"));
+    if (!hasCached || forceSpinner) setLoading(true);
     try {
       const res = await fetch("/api/admin/services", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load services.");
-      setServices(data.services || []);
+      const list = data.services || [];
+      setServices(list);
+      setCachedAdminData("services", list);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to load services.");
     } finally {

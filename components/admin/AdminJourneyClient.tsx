@@ -15,6 +15,11 @@ import {
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import {
+  getCachedAdminData,
+  invalidateAdminClientCache,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type {
   JourneyMilestone,
   JourneyStatus,
@@ -50,8 +55,10 @@ const EMPTY_MILESTONE: JourneyFormState = {
 };
 
 export function AdminJourneyClient() {
-  const [milestones, setMilestones] = useState<JourneyMilestone[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [milestones, setMilestones] = useState<JourneyMilestone[]>(
+    () => getCachedAdminData<JourneyMilestone[]>("journey") ?? []
+  );
+  const [loading, setLoading] = useState(() => !getCachedAdminData("journey"));
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<JourneyFormState>(EMPTY_MILESTONE);
@@ -62,12 +69,15 @@ export function AdminJourneyClient() {
   const [deleting, setDeleting] = useState(false);
 
   const loadMilestones = async () => {
-    setLoading(true);
+    const hasCached = Boolean(getCachedAdminData("journey"));
+    if (!hasCached) setLoading(true);
     try {
       const res = await fetch("/api/admin/journey", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load milestones.");
-      setMilestones(data.milestones || []);
+      const list = data.milestones || [];
+      setMilestones(list);
+      setCachedAdminData("journey", list);
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Failed to load milestones."

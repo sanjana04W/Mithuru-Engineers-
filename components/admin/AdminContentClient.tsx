@@ -8,6 +8,10 @@ import { AdminAboutEditor } from "@/components/admin/AdminAboutEditor";
 import { AdminServicesPageEditor } from "@/components/admin/AdminServicesPageEditor";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { DEFAULT_WEBSITE_SETTINGS } from "@/lib/constants/defaults";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type { WebsiteSettings } from "@/types";
 
 type TabKey = "homepage" | "about" | "services" | "pages" | "footer" | "seo";
@@ -15,25 +19,34 @@ type TabKey = "homepage" | "about" | "services" | "pages" | "footer" | "seo";
 export function AdminContentClient() {
   const router = useRouter();
   const [settings, setSettings] = useState<WebsiteSettings>(
-    DEFAULT_WEBSITE_SETTINGS
+    () => getCachedAdminData<WebsiteSettings>("content") ?? DEFAULT_WEBSITE_SETTINGS
   );
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !getCachedAdminData("content"));
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("homepage");
-  const [keywordsText, setKeywordsText] = useState("");
+  const [keywordsText, setKeywordsText] = useState(
+    () =>
+      (getCachedAdminData<WebsiteSettings>("content")?.seo?.keywords || []).join(
+        ", "
+      )
+  );
 
   useEffect(() => {
     const load = async () => {
-      setLoading(true);
+      const hasCached = Boolean(getCachedAdminData("content"));
+      if (!hasCached) setLoading(true);
       try {
         const res = await fetch("/api/admin/content", { cache: "no-store" });
         const data = await res.json();
         if (res.ok && data.settings) {
           setSettings(data.settings);
+          setCachedAdminData("content", data.settings);
           setKeywordsText((data.settings.seo?.keywords || []).join(", "));
         }
       } catch {
-        toast.error("Failed to load website content settings.");
+        if (!hasCached) {
+          toast.error("Failed to load website content settings.");
+        }
       } finally {
         setLoading(false);
       }

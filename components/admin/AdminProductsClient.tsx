@@ -16,6 +16,10 @@ import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { PRODUCT_CATEGORIES } from "@/lib/constants/defaults";
 import { slugify } from "@/lib/utils/cn";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import type { Product, ProductCategory, ProductStatus } from "@/types";
 
 interface ProductFormState {

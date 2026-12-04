@@ -86,6 +86,7 @@ export function AdminShell({
           <Link
             key={item.href}
             href={item.href}
+            prefetch={true}
             onClick={() => setMobileOpen(false)}
             title={isCollapsed ? item.label : undefined}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${

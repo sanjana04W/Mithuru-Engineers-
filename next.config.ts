@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
+    optimizePackageImports: ["lucide-react", "recharts"],
+  },
   images: {
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

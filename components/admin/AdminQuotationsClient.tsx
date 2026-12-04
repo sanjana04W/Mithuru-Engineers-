@@ -15,6 +15,10 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { QUOTATION_STATUSES } from "@/lib/constants/defaults";
 import { formatDateTime } from "@/lib/utils/cn";
+import {
+  getCachedAdminData,
+  setCachedAdminData,
+} from "@/lib/utils/admin-client-cache";
 import { buildTelHref } from "@/lib/utils/whatsapp";
 import type { Quotation, QuotationStatus } from "@/types";
 

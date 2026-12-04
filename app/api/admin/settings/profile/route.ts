@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import {
+  invalidateAdminAuthCache,
   serverUnavailableResponse,
   unauthorizedResponse,
   verifyAdminRequest,
@@ -42,6 +43,7 @@ export async function PATCH(request: Request) {
       );
 
     await auth.updateUser(ctx.uid, { displayName: parsed.data.name });
+    invalidateAdminAuthCache(ctx.uid);
     revalidatePath("/admin", "layout");
 
     return NextResponse.json({
