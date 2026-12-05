@@ -1,4 +1,4 @@
-# Mithuru Engineers — Business Website & Admin Management System
+# Mithuru Engineers — Business Website & Admin Management System ⚙️
 
 A full-stack Next.js (App Router) + TypeScript + Tailwind CSS + Firebase application for **Mithuru Engineers**, a Sri Lankan industrial machinery manufacturer specializing in machinery for the coir dust and fibre industry, hydraulic pressing solutions, and machinery repair services.
 
